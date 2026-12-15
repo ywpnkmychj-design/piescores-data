@@ -1,3 +1,4 @@
+yaml
 name: Update NFL data
 
 on:
@@ -25,5 +26,7 @@ jobs:
           git config user.name "piescores-bot"
           git config user.email "piescores-bot@users.noreply.github.com"
           git add manifest.json games
+          # Monthly heartbeat so GitHub never pauses this job in the offseason
+          if [ "$(date -u +%d)" = "01" ]; then date -u > last_checked.txt; git add last_checked.txt; fi
           git diff --cached --quiet || git commit -m "Add finished games $(date -u +%Y-%m-%d)"
           git push
