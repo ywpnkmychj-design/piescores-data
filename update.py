@@ -487,7 +487,12 @@ def build_game(S, g, score_id, seq):
             items.append((r.kicker_player_id, 'FieldGoalMade' if r.field_goal_result == 'made' else 'FieldGoalMissed', r.posteam))
         elif r.safety == 1:
             items.append((r.safety_player_id, 'Safety', team))
-        length = num(r.kick_distance if r.field_goal_attempt == 1 else r.yards_gained, 0)
+        if r.field_goal_attempt == 1:
+            length = num(r.kick_distance, 0)
+        elif r.touchdown == 1 and (r.play_type in ('kickoff', 'punt') or r.td_team != r.posteam):
+            length = num(r.return_yards, 0)   # return touchdowns: the return distance
+        else:
+            length = num(r.yards_gained, 0)
         for gs, typ, tm in items:
             if not isinstance(tm, str): tm = team
             dseq += 1
