@@ -1,0 +1,29 @@
+name: Update NFL data
+
+on:
+  schedule:
+    # Every day at 6:17 and 13:17 UTC (about 10 PM and 5 AM Pacific)
+    - cron: '17 6,13 * * *'
+  workflow_dispatch: {}   # adds a "Run workflow" button
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python update.py
+      - name: Save new games
+        run: |
+          git config user.name "piescores-bot"
+          git config user.email "piescores-bot@users.noreply.github.com"
+          git add manifest.json games
+          git diff --cached --quiet || git commit -m "Add finished games $(date -u +%Y-%m-%d)"
+          git push
