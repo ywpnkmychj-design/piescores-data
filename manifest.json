@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-15T08:07:56Z",
+"updated": "2026-12-15T14:59:14Z",
 "games": [
 {
 "game_id": "2026_01_ARI_LAC",
@@ -2059,7 +2059,7 @@
 "home": "JAX",
 "score_id": 361415,
 "file": "games/2026/2026_14_PIT_JAX.json.gz",
-"sha": "efcc16bcdfe8"
+"sha": "309eef112f40"
 },
 {
 "game_id": "2026_14_TB_BAL",
