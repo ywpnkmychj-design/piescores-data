@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-16T14:05:18Z",
+"updated": "2026-12-18T07:10:13Z",
 "games": [
 {
 "game_id": "2026_01_ARI_LAC",
@@ -1869,7 +1869,7 @@
 "home": "CHI",
 "score_id": 361306,
 "file": "games/2026/2026_13_JAX_CHI.json.gz",
-"sha": "d15c31dbda3d"
+"sha": "60b009596781"
 },
 {
 "game_id": "2026_13_KC_LA",
@@ -1959,7 +1959,7 @@
 "home": "MIA",
 "score_id": 361419,
 "file": "games/2026/2026_14_CHI_MIA.json.gz",
-"sha": "69b29f80afc0"
+"sha": "6a5b524c9e3d"
 },
 {
 "game_id": "2026_14_DEN_NYJ",
@@ -2069,7 +2069,7 @@
 "home": "BAL",
 "score_id": 361403,
 "file": "games/2026/2026_14_TB_BAL.json.gz",
-"sha": "45b7bed08fdf"
+"sha": "93b2ce62a1fa"
 },
 {
 "game_id": "2026_14_TEN_DET",
@@ -2080,6 +2080,16 @@
 "score_id": 361411,
 "file": "games/2026/2026_14_TEN_DET.json.gz",
 "sha": "f0a73f2f73d9"
+},
+{
+"game_id": "2026_15_SF_LAC",
+"season": "2026REG",
+"week": 15,
+"away": "SF",
+"home": "LAC",
+"score_id": 361529,
+"file": "games/2026/2026_15_SF_LAC.json.gz",
+"sha": "018fc26fce55"
 }
 ]
 }
