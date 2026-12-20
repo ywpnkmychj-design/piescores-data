@@ -102,6 +102,19 @@ def main(season):
     contracts = {}
     try:
         c = pd.read_parquet(get('historical_contracts.parquet', f'{REL}/contracts/historical_contracts.parquet', fresh=True))
+        try:   # one-time look at the year-by-year contract fields (for the "potential out" idea)
+            smp = c[c['player'].isin(["D'Andre Swift", 'Jaxon Smith-Njigba', 'Patrick Mahomes'])]
+            rows = []
+            for _, rr in smp.iterrows():
+                d = {}
+                for k, v in rr.items():
+                    if hasattr(v, 'tolist'):
+                        v = v.tolist()
+                    d[k] = v
+                rows.append(d)
+            json.dump({'columns': list(c.columns), 'rows': rows}, open(os.path.join(HERE, 'contracts_sample.json'), 'w'), default=str, indent=1)
+        except Exception as e:
+            print('contract sample skipped:', str(e)[:120])
         c = c[c['is_active'] == True] if 'is_active' in c.columns else c
         c = c.sort_values('year_signed')
         for r in c.itertuples(index=False):
