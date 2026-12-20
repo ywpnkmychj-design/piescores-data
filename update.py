@@ -473,8 +473,11 @@ def build_game(S, g, score_id, seq):
                 items += [(r.passer_player_id, 'PassingTouchdown', r.posteam), (r.receiver_player_id, 'ReceivingTouchdown', r.posteam)]
             elif r.rush_touchdown == 1:
                 items.append((r.rusher_player_id, 'RushingTouchdown', r.posteam))
+            elif r.field_goal_attempt == 1 and r.td_team != r.posteam:   # blocked or missed field goal returned for a TD
+                items.append((r.td_player_id, 'BlockedFieldGoalReturnTouchdown' if r.field_goal_result == 'blocked' else 'FieldGoalReturnTouchdown', r.td_team))
+                items.append((r.kicker_player_id, 'FieldGoalMissed', r.posteam, num(r.kick_distance, 0)))   # the kick itself still counts as a miss
             elif r.play_type == 'punt':
-                items.append((r.td_player_id, 'PuntReturnTouchdown', r.td_team))
+                items.append((r.td_player_id, 'BlockedPuntReturnTouchdown' if getattr(r, 'punt_blocked', 0) == 1 else 'PuntReturnTouchdown', r.td_team))
             elif r.play_type == 'kickoff':
                 items.append((r.td_player_id, 'KickoffReturnTouchdown', r.td_team))
             elif r.interception == 1:
@@ -487,17 +490,21 @@ def build_game(S, g, score_id, seq):
             items.append((r.kicker_player_id, 'FieldGoalMade' if r.field_goal_result == 'made' else 'FieldGoalMissed', r.posteam))
         elif r.safety == 1:
             items.append((r.safety_player_id, 'Safety', team))
-        if r.field_goal_attempt == 1:
+        if r.touchdown == 1 and (r.play_type in ('kickoff', 'punt') or r.td_team != r.posteam):
+            # return touchdowns (also blocked / missed field goals): the return distance, from the play text when it says it
+            m = re.findall(r'for (-?\d+) yards?, TOUCHDOWN', str(r.desc))
+            length = int(m[-1]) if m else num(r.return_yards, 0)
+        elif r.field_goal_attempt == 1:
             length = num(r.kick_distance, 0)
-        elif r.touchdown == 1 and (r.play_type in ('kickoff', 'punt') or r.td_team != r.posteam):
-            length = num(r.return_yards, 0)   # return touchdowns: the return distance
         else:
             length = num(r.yards_gained, 0)
-        for gs, typ, tm in items:
+        for it in items:
+            gs, typ, tm = it[0], it[1], it[2]
+            it_len = it[3] if len(it) > 3 else length
             if not isinstance(tm, str): tm = team
             dseq += 1
             det = {'GameKey': gamekey, 'SeasonType': st, 'PlayerID': player_id(S, gs) if isinstance(gs, str) else None, 'Team': tk(tm), 'Season': season,
-                   'Week': week, 'ScoringType': typ, 'Length': length, 'ScoringDetailID': score_id * 100 + dseq,
+                   'Week': week, 'ScoringType': typ, 'Length': it_len, 'ScoringDetailID': score_id * 100 + dseq,
                    'PlayerGameID': pg_ids.get(gs), 'ScoringPlayID': spid}
             details.append(det)
             for P in players:
@@ -558,6 +565,23 @@ def game_complete(S, g):
     last = pbp.iloc[-1]
     return int(last.total_home_score) == int(g.home_score) and int(last.total_away_score) == int(g.away_score)
 
+def scoring_list(row):
+    """Scoring plays with the scorer's name, for the single-play clip search."""
+    d = row['data']
+    names = {p['PlayerID']: p['Name'] for p in d['PlayerGames']}
+    out = []
+    for sd in d.get('ScoringDetails') or []:
+        t = sd.get('ScoringType', '')
+        if t.endswith('Touchdown') and t != 'PassingTouchdown':
+            kind = 'touchdown'
+        elif t == 'FieldGoalMade':
+            kind = 'field goal'
+        else:
+            continue
+        out.append({'ScoringPlayID': sd['ScoringPlayID'], 'name': names.get(sd.get('PlayerID'), ''), 'kind': kind,
+                    'length': sd.get('Length')})
+    return out
+
 def main():
     today = datetime.date.today()
     season = int(sys.argv[1]) if len(sys.argv) > 1 else (today.year if today.month >= 3 else today.year - 1)
@@ -569,11 +593,20 @@ def main():
     manifest_path = os.path.join(HERE, 'manifest.json')
     manifest = json.load(open(manifest_path)) if os.path.exists(manifest_path) else {'games': []}
     entries = {e['game_id']: e for e in manifest['games']}
+    sys.path.insert(0, HERE); import highlights
+    finder = highlights.Finder()
     n = 0
     for _, g in games.iterrows():
         if not game_complete(S, g): continue
         sid = stable_score_id(season, g.game_type, g.week, g.home_team)
         row = build_game(S, g, sid, n)
+        try:   # official NFL YouTube highlights (video IDs only)
+            hl = finder.game(g.game_id, row['data']['Score']['AwayTeam'], row['data']['Score']['HomeTeam'], int(g.week),
+                             datetime.date.fromisoformat(str(g.gameday)[:10]), scoring_list(row))
+            if hl:
+                row['data']['Highlights'] = hl
+        except Exception as e:
+            print('highlights skipped for', g.game_id, str(e)[:120])
         raw = json.dumps(row, separators=(',', ':')).encode()
         rel = f'games/{season}/{g.game_id}.json.gz'
         with open(os.path.join(HERE, rel), 'wb') as fh:
@@ -587,6 +620,7 @@ def main():
     if out != manifest['games']:   # only touch the file when something changed
         json.dump({'updated': datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'), 'games': out},
                   open(manifest_path, 'w'), indent=0)
+    finder.save()
     print(season, 'finished games published:', n)
 
 if __name__ == '__main__':
