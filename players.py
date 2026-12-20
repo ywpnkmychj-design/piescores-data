@@ -102,19 +102,6 @@ def main(season):
     contracts = {}
     try:
         c = pd.read_parquet(get('historical_contracts.parquet', f'{REL}/contracts/historical_contracts.parquet', fresh=True))
-        try:   # one-time look at the year-by-year contract fields (for the "potential out" idea)
-            smp = c[c['player'].isin(["D'Andre Swift", 'Jaxon Smith-Njigba', 'Patrick Mahomes'])]
-            rows = []
-            for _, rr in smp.iterrows():
-                d = {}
-                for k, v in rr.items():
-                    if hasattr(v, 'tolist'):
-                        v = v.tolist()
-                    d[k] = v
-                rows.append(d)
-            json.dump({'columns': list(c.columns), 'rows': rows}, open(os.path.join(HERE, 'contracts_sample.json'), 'w'), default=str, indent=1)
-        except Exception as e:
-            print('contract sample skipped:', str(e)[:120])
         c = c[c['is_active'] == True] if 'is_active' in c.columns else c
         c = c.sort_values('year_signed')
         for r in c.itertuples(index=False):
@@ -124,6 +111,35 @@ def main(season):
             contracts[g] = {k: (round(float(getattr(r, k)), 3) if k in ('value', 'apy', 'guaranteed') else int(num(getattr(r, k))))
                             for k in ('year_signed', 'years', 'value', 'apy', 'guaranteed') if pd.notna(getattr(r, k, None))}
             contracts[g]['team'] = TEAM_FIX.get(str(getattr(r, 'team', '') or ''), str(getattr(r, 'team', '') or ''))
+            # Year by year from this season on: cap hit, dead money if released before that season (remaining prorated
+            # bonus + remaining guaranteed salary, pre-June 1), and the first year a release saves cap room with no
+            # guaranteed salary left ("potential out"). Void/placeholder years (cap hit below base salary) are not shown.
+            hist = getattr(r, 'season_history', None)
+            try:
+                hist = [h for h in list(hist) if str(h.get('year', '')).isdigit()]
+            except Exception:
+                hist = []
+            fut = sorted([h for h in hist if int(h['year']) >= season], key=lambda h: int(h['year']))
+            yrs, out = [], None
+            for i, h in enumerate(fut):
+                f = lambda k, x=h: num(x.get(k))
+                cap, base = f('cap_number'), f('base_salary')
+                rest = fut[i:]
+                dead = sum(num(x.get('prorated_bonus')) + num(x.get('option_bonus')) + num(x.get('guaranteed_salary')) for x in rest)
+                if cap <= 0 or cap < base * 0.99:
+                    continue   # void / placeholder year
+                gtd_left = sum(num(x.get('guaranteed_salary')) for x in rest)
+                save = cap - dead
+                yrs.append({'y': int(h['year']), 'cap': round(cap, 3), 'pct': round(num(h.get('cap_percent')) * 100, 2), 'base': round(base, 3),
+                            'pro': round(f('prorated_bonus') + f('option_bonus'), 3), 'gtd': round(f('guaranteed_salary'), 3),
+                            'dead': round(dead, 3), 'save': round(save, 3)})
+                if out is None and int(h['year']) > season and gtd_left <= 0.001 and save > 0:
+                    out = int(h['year'])
+            if yrs:
+                contracts[g]['by_year'] = yrs
+                contracts[g]['season'] = int(season)
+                if out:
+                    contracts[g]['out'] = out
     except Exception as e:
         print('contracts skipped:', str(e)[:160])
 
