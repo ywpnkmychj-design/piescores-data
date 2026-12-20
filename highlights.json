@@ -1236,13 +1236,61 @@
 "title": "Carolina Panthers vs. New Orleans Saints Game Highlights | NFL 2026 Season Week 10"
 }
 },
-"2026_10_HOU_CLE": {},
-"2026_10_JAX_TEN": {},
-"2026_10_KC_ATL": {},
+"2026_10_HOU_CLE": {
+"last": "2026-12-20T19:27:04Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "DJaODmVRaUo",
+"title": "Houston Texans vs. Cleveland Browns Highlights | 2026 NFL Season Week 10"
+}
+},
+"2026_10_JAX_TEN": {
+"last": "2026-12-20T19:27:05Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "j_qGDlVME2g",
+"title": "Jacksonville Jaguars vs. Tennessee Titans Game Highlights | NFL 2026 Season Week 10"
+}
+},
+"2026_10_KC_ATL": {
+"last": "2026-12-20T19:27:06Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "IeXG9UkMiI0",
+"title": "Kansas City Chiefs vs Atlanta Falcons Game Highlights | 2026 NFL Season Week 10"
+}
+},
 "2026_10_LAC_BAL": {},
-"2026_10_LA_ARI": {},
-"2026_10_MIA_IND": {},
-"2026_10_MIN_GB": {},
+"2026_10_LA_ARI": {
+"last": "2026-12-20T19:27:08Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "1208aE3TLNY",
+"title": "Los Angeles Rams vs. Arizona Cardinals Game Highlights | NFL 2026 Season Week 10"
+}
+},
+"2026_10_MIA_IND": {
+"last": "2026-12-20T19:27:07Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "8qPlVF26TS4",
+"title": "Miami Dolphins vs Indianapolis Colts Game Highlights | 2026 NFL Season Week 10"
+}
+},
+"2026_10_MIN_GB": {
+"last": "2026-12-20T19:27:08Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "l8WKDp6IfQA",
+"title": "Minnesota Vikings vs. Green Bay Packers Highlights | 2026 NFL Season Week 10"
+}
+},
 "2026_10_NE_DET": {
 "last": "2026-12-20T19:15:38Z",
 "tries": 1,
@@ -1253,7 +1301,15 @@
 }
 },
 "2026_10_PIT_CIN": {},
-"2026_10_SEA_LV": {},
+"2026_10_SEA_LV": {
+"last": "2026-12-20T19:27:09Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "2vwjrJF6RxQ",
+"title": "Seattle Seahawks vs Las Vegas Raiders Game Highlights | 2026 NFL Season Week 10"
+}
+},
 "2026_10_SF_DAL": {},
 "2026_10_WAS_NYG": {
 "last": "2026-12-20T19:15:37Z",
