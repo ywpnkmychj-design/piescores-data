@@ -1,4 +1,3 @@
-
 name: Update NFL data
 
 on:
@@ -21,12 +20,12 @@ jobs:
           python-version: '3.12'
       - run: pip install -r requirements.txt
       - run: python update.py
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}   # official NFL highlight videos (optional)
       - name: Save new games
         run: |
           git config user.name "piescores-bot"
           git config user.email "piescores-bot@users.noreply.github.com"
-          git add manifest.json games
-          # Monthly heartbeat so GitHub never pauses this job in the offseason
-          if [ "$(date -u +%d)" = "01" ]; then date -u > last_checked.txt; git add last_checked.txt; fi
+          git add manifest.json games highlights.json 2>/dev/null || git add manifest.json games
           git diff --cached --quiet || git commit -m "Add finished games $(date -u +%Y-%m-%d)"
           git push
