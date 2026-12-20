@@ -440,7 +440,15 @@
 "title": "Arizona Cardinals vs. New York Giants Game Highlights | NFL 2026 Season Week 4"
 }
 },
-"2026_04_ATL_NO": {},
+"2026_04_ATL_NO": {
+"last": "2026-12-20T13:59:35Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "8qB8fHEgpkg",
+"title": "Atlanta Falcons vs New Orleans Saints Game Highlights | 2026 NFL Season Week 4"
+}
+},
 "2026_04_DAL_HOU": {
 "last": "2026-12-20T06:59:35Z",
 "tries": 1,
@@ -450,8 +458,24 @@
 "title": "Dallas Cowboys vs. Houston Texans Game Highlights | NFL 2026 Season Week 4"
 }
 },
-"2026_04_DEN_SF": {},
-"2026_04_DET_CAR": {},
+"2026_04_DEN_SF": {
+"last": "2026-12-20T13:59:32Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "3T1_zYMHPaQ",
+"title": "Denver Broncos vs San Francisco 49ers Game Highlights | 2026 NFL Season Week 4"
+}
+},
+"2026_04_DET_CAR": {
+"last": "2026-12-20T13:59:34Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "sD0WZLGybRw",
+"title": "Detroit Lions vs Carolina Panthers Game Highlights | 2026 NFL Season Week 4"
+}
+},
 "2026_04_GB_TB": {
 "last": "2026-12-20T06:59:36Z",
 "tries": 1,
@@ -479,8 +503,24 @@
 "title": "Jacksonville Jaguars vs Cincinnati Bengals Game Highlights | 2026 NFL Season Week 4"
 }
 },
-"2026_04_KC_LV": {},
-"2026_04_LAC_SEA": {},
+"2026_04_KC_LV": {
+"last": "2026-12-20T13:59:33Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "UH-pYLB0KQ4",
+"title": "Kansas City Chiefs vs. Las Vegas Raiders Game Highlights | NFL 2026 Season Week 4"
+}
+},
+"2026_04_LAC_SEA": {
+"last": "2026-12-20T13:59:34Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "a0oq3jtgsvE",
+"title": "Los Angeles Chargers vs. Seattle Seahawks Game Highlights | NFL 2026 Season Week 4"
+}
+},
 "2026_04_LA_PHI": {
 "last": "2026-12-20T06:59:37Z",
 "tries": 1,
@@ -490,7 +530,15 @@
 "title": "Los Angeles Rams vs. Philadelphia Eagles Game Highlights | NFL 2026 Season Week 4"
 }
 },
-"2026_04_MIA_MIN": {},
+"2026_04_MIA_MIN": {
+"last": "2026-12-20T13:59:31Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "YHo13wCIHT4",
+"title": "Miami Dolphins vs Minnesota Vikings Game Highlights | 2026 NFL Season Week 4"
+}
+},
 "2026_04_NE_BUF": {
 "last": "2026-12-20T06:59:38Z",
 "tries": 1,
@@ -500,7 +548,15 @@
 "title": "New England Patriots vs. Buffalo Bills Game Highlights | NFL 2026 Season Week 4"
 }
 },
-"2026_04_NYJ_CHI": {},
+"2026_04_NYJ_CHI": {
+"last": "2026-12-20T13:59:30Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "IlcC1zFWyVw",
+"title": "New York Jets vs. Chicago Bears Game Highlights | NFL 2026 Season Week 4"
+}
+},
 "2026_04_PIT_CLE": {
 "last": "2026-12-20T06:59:33Z",
 "tries": 1,
@@ -510,34 +566,197 @@
 "title": "Pittsburgh Steelers vs Cleveland Browns Game Highlights | 2026 NFL Season Week 4"
 }
 },
-"2026_04_TEN_BAL": {},
-"2026_05_BAL_ATL": {},
-"2026_05_BUF_LA": {},
-"2026_05_CHI_GB": {},
-"2026_05_CIN_MIA": {},
-"2026_05_CLE_NYJ": {},
-"2026_05_DEN_LAC": {},
-"2026_05_DET_ARI": {},
-"2026_05_HOU_TEN": {},
-"2026_05_IND_PIT": {},
-"2026_05_LV_NE": {},
-"2026_05_MIN_NO": {},
-"2026_05_NYG_WAS": {},
-"2026_05_PHI_JAX": {},
-"2026_05_SF_SEA": {},
-"2026_05_TB_DAL": {},
+"2026_04_TEN_BAL": {
+"last": "2026-12-20T13:59:31Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "1MzoImgClWQ",
+"title": "Tennessee Titans vs Baltimore Ravens Game Highlights | 2026 NFL Season Week 4"
+}
+},
+"2026_05_BAL_ATL": {
+"last": "2026-12-20T13:59:44Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "fVlmow2jCDA",
+"title": "Baltimore Ravens vs Atlanta Falcons Game Highlights | 2026 NFL Season Week 5"
+}
+},
+"2026_05_BUF_LA": {
+"last": "2026-12-20T13:59:45Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "GP9zR_SKRr0",
+"title": "Buffalo Bills vs Los Angeles Rams Game Highlights | 2026 NFL Season Week 5"
+}
+},
+"2026_05_CHI_GB": {
+"last": "2026-12-20T13:59:37Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "SWAC-z8sGjQ",
+"title": "Chicago Bears vs. Green Bay Packers Game Highlights | NFL 2026 Season Week 5"
+}
+},
+"2026_05_CIN_MIA": {
+"last": "2026-12-20T13:59:38Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "veMELeUzxeo",
+"title": "Cincinnati Bengals vs Miami Dolphins Game Highlights | 2026 NFL Season Week 5"
+}
+},
+"2026_05_CLE_NYJ": {
+"last": "2026-12-20T13:59:39Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "p_DHFA3Sfys",
+"title": "Cleveland Browns vs New York Jets Game Highlights | 2026 NFL Season Week 5"
+}
+},
+"2026_05_DEN_LAC": {
+"last": "2026-12-20T13:59:42Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "EjqZq2newqk",
+"title": "Denver Broncos vs. Los Angeles Chargers Game Highlights | NFL 2026 Season Week 5"
+}
+},
+"2026_05_DET_ARI": {
+"last": "2026-12-20T13:59:43Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "a7ixKMcIHHs",
+"title": "Detroit Lions vs. Arizona Cardinals Game Highlights | NFL 2026 Week 5"
+}
+},
+"2026_05_HOU_TEN": {
+"last": "2026-12-20T13:59:39Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "K4ZVwiL_Tf4",
+"title": "Houston Texans vs. Tennessee Titans Game Highlights | NFL 2026 Season Week 5"
+}
+},
+"2026_05_IND_PIT": {
+"last": "2026-12-20T13:59:40Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "padeBx3DEdM",
+"title": "Indianapolis Colts vs. Pittsburgh Steelers Game Highlights | 2026 NFL Season Week 5"
+}
+},
+"2026_05_LV_NE": {
+"last": "2026-12-20T13:59:40Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "fLKLrtqun84",
+"title": "Las Vegas Raiders vs. New England Patriots Game Highlights | 2026 NFL Season Week 5"
+}
+},
+"2026_05_MIN_NO": {
+"last": "2026-12-20T13:59:41Z",
+"tries": 1
+},
+"2026_05_NYG_WAS": {
+"last": "2026-12-20T13:59:42Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "E9KI_S2-vwo",
+"title": "New York Giants vs Washington Commanders Game Highlights | 2026 NFL Season Week 5"
+}
+},
+"2026_05_PHI_JAX": {
+"last": "2026-12-20T13:59:36Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "WXw2IIj01Sg",
+"title": "Philadelphia Eagles vs. Jacksonville Jaguars Game Highlights | 2026 NFL Season Week 5"
+}
+},
+"2026_05_SF_SEA": {
+"last": "2026-12-20T13:59:44Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "B1hjRUzIduc",
+"title": "San Francisco 49ers vs Seattle Seahawks Game Highlights | 2026 NFL Season Week 5"
+}
+},
+"2026_05_TB_DAL": {
+"last": "2026-12-20T13:59:36Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "OmJqJI7pJpI",
+"title": "Tampa Bay Buccaneers vs Dallas Cowboys Game Highlights | 2026 NFL Season Week 5"
+}
+},
 "2026_06_ARI_LA": {},
-"2026_06_BAL_CLE": {},
+"2026_06_BAL_CLE": {
+"last": "2026-12-20T13:59:47Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "agBZnbbPCq0",
+"title": "Baltimore Ravens vs. Cleveland Browns Game Highlights | 2026 NFL Season Week 6"
+}
+},
 "2026_06_BUF_LV": {},
-"2026_06_CAR_PHI": {},
-"2026_06_CHI_ATL": {},
+"2026_06_CAR_PHI": {
+"last": "2026-12-20T13:59:48Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "7x-qq154bgs",
+"title": "Carolina Panthers vs. Philadelphia Eagles Game Highlights | NFL 2026 Season Week 6"
+}
+},
+"2026_06_CHI_ATL": {
+"last": "2026-12-20T13:59:48Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "H82sLvw_lcU",
+"title": "Chicago Bears vs Atlanta Falcons Game Highlights | 2026 NFL Season Week 6"
+}
+},
 "2026_06_DAL_GB": {},
-"2026_06_HOU_JAX": {},
+"2026_06_HOU_JAX": {
+"last": "2026-12-20T13:59:46Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "SQT1S7J4s-o",
+"title": "Houston Texans vs. Jacksonville Jaguars Game Highlights | 2026 NFL Season Week 6"
+}
+},
 "2026_06_LAC_KC": {},
 "2026_06_NO_NYG": {},
 "2026_06_NYJ_NE": {},
 "2026_06_PIT_TB": {},
-"2026_06_SEA_DEN": {},
+"2026_06_SEA_DEN": {
+"last": "2026-12-20T13:59:46Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "6uFD3NGt0GE",
+"title": "Seattle Seahawks vs Denver Broncos Game Highlights | 2026 NFL Season Week 6"
+}
+},
 "2026_06_TEN_IND": {},
 "2026_06_WAS_SF": {},
 "2026_07_CIN_BAL": {},
