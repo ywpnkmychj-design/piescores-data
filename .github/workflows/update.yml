@@ -29,6 +29,6 @@ jobs:
           git config user.name "piescores-bot"
           git config user.email "piescores-bot@users.noreply.github.com"
           git add manifest.json games
-          for f in highlights.json players.json.gz players_meta.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in highlights.json players.json.gz players_meta.json contracts_sample.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           git diff --cached --quiet || git commit -m "Add finished games $(date -u +%Y-%m-%d)"
           git push
