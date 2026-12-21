@@ -1394,8 +1394,24 @@
 }
 },
 "2026_11_NYJ_LAC": {},
-"2026_11_PIT_PHI": {},
-"2026_11_TB_DET": {},
+"2026_11_PIT_PHI": {
+"last": "2026-12-21T05:02:33Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "9ORFm2xTKNs",
+"title": "Pittsburgh Steelers vs. Philadelphia Eagles Game Highlights | 2026 NFL Season Week 11"
+}
+},
+"2026_11_TB_DET": {
+"last": "2026-12-21T05:02:34Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "PWphJLZ89e4",
+"title": "Tampa Bay Buccaneers vs Detroit Lions Game Highlights | 2026 NFL Season Week 11"
+}
+},
 "2026_11_TEN_DAL": {},
 "2026_12_ATL_MIN": {},
 "2026_12_BAL_HOU": {},
