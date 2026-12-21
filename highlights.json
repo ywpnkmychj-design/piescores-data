@@ -1869,13 +1869,22 @@
 "2026_15_ATL_WAS": {
 "last": "2026-12-21T03:10:05Z",
 "plays": {
-"36153502": false,
+"36153502": {
+"id": "oY9GYH0sZFk",
+"title": "Jayden Daniels lasers it to Treylon Burks!! Commanders get on the board! \ud83c\udfc8"
+},
 "36153503": {
 "id": "PtXkmka1cJM",
 "title": "Kyle Pitts right on cue! Gets the TD!!"
 },
-"36153504": false,
-"36153505": false,
+"36153504": {
+"id": "Fol6bHt277Y",
+"title": "SONNY SCORES WITH STYLE!!"
+},
+"36153505": {
+"id": "-v0cY-2MApw",
+"title": "Dotson wide open in the endzone!!"
+},
 "36153506": false,
 "36153507": false
 },
@@ -1898,12 +1907,15 @@
 "2026_15_CHI_BUF": {
 "last": "2026-12-20T07:00:37Z",
 "plays": {
-"36150401": false,
-"36150402": false,
-"36150403": {
-"id": "jmeryaFyFHY",
-"title": "Josh Allen connects with DJ Moore for an amazing catch and TD!!"
+"36150401": {
+"id": "lE1qGYps-lo",
+"title": "Monangai makes it look easy! Bears get on the Board!!"
 },
+"36150402": {
+"id": "Uo9oVW984KE",
+"title": "When in doubt, let Caleb take it to the house!"
+},
+"36150403": false,
 "36150406": false,
 "36150407": {
 "id": "OZMfc6s_t8c",
@@ -2021,7 +2033,10 @@
 "id": "oxT4yHFoBfQ",
 "title": "DEVONTA SMITH 73-YARD TD WOW \ud83d\ude33"
 },
-"36152607": false,
+"36152607": {
+"id": "PNU-wnQXNIY",
+"title": "And that&#39;s a Touchdown for Seattle! JSN is just too smooth with it \ud83d\ude2e\u200d\ud83d\udca8"
+},
 "36152608": {
 "id": "ypimzgAcuBI",
 "title": "Seahawks drive downfield and take the lead. Kupp with the TD!!"
@@ -2037,19 +2052,31 @@
 "2026_15_SF_LAC": {
 "last": "2026-12-20T01:03:09Z",
 "plays": {
-"36152901": false,
-"36152902": {
-"id": "eGk89fQHQyo",
-"title": "Chargers waste no time with an instant response!! TD by Charlie Kolar"
+"36152901": {
+"id": "_w9sBsfS-3o",
+"title": "CHRISTIAN MCCAFFREY SKATES DOWN THE SIDELINE FOR 6!!"
 },
-"36152903": false,
-"36152904": false,
+"36152902": {
+"id": "ulzeq4JVS4c",
+"title": "JUSTIN HERBERT FINDS CHARLIE KOLAR FOR THE TD WHILE HE\u2019S FALLING \ud83d\ude31"
+},
+"36152903": {
+"id": "ODBNbvftW9w",
+"title": "Kaelon Black doing what he does best!"
+},
+"36152904": {
+"id": "IeO0vdqr5i4",
+"title": "Every Kittle thing is gonna be alright!!"
+},
 "36152906": false,
 "36152909": {
 "id": "LzZuQltkqpw",
 "title": "Justin Herbert to Derius Davis for the TD!!"
 },
-"36152910": false
+"36152910": {
+"id": "5ZAbXQCKSV8",
+"title": "That was insane!! FG block by Avery Smith and Donte Jackson with the scoop and score"
+}
 },
 "tries": 1,
 "video": {
