@@ -4,7 +4,16 @@ on:
   schedule:
     # Every day at 6:17 and 13:17 UTC (about 10 PM and 5 AM Pacific)
     - cron: '17 6,13 * * *'
+    # Football season (Sept-Feb): also every hour from about 10 AM to 11 PM Pacific, every day,
+    # so games show up within an hour or two of the final whistle (Thursday, Saturday, Sunday, Monday,
+    # holiday and London games alike). Times are UTC.
+    - cron: '17 18-23 * 1,2,9-12 *'
+    - cron: '17 0-5,7 * 1,2,9-12 *'
   workflow_dispatch: {}   # adds a "Run workflow" button
+
+concurrency:   # never two updates at once; a new one waits for the last to finish
+  group: nfl-data-update
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -22,6 +31,9 @@ jobs:
       - run: python update.py
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}   # official NFL highlight videos (optional)
+          # YouTube allows 10,000 units a day: the two main runs (and manual runs) may also fill in older games,
+          # the hourly runs only look for this week's games
+          YT_BUDGET: ${{ (github.event_name != 'schedule' || github.event.schedule == '17 6,13 * * *') && '4500' || '800' }}
       - run: python players.py   # player pages: bio, contract, career stats, depth charts
         continue-on-error: true
       - run: python advanced.py   # air yards, deep / red zone / end zone targets, red zone & goal line carries (first run also fills 2016+)
