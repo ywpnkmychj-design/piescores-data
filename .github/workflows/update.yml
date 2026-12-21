@@ -9,7 +9,12 @@ on:
     # holiday and London games alike). Times are UTC.
     - cron: '17 18-23 * 1,2,9-12 *'
     - cron: '17 0-5,7 * 1,2,9-12 *'
-  workflow_dispatch: {}   # adds a "Run workflow" button
+  workflow_dispatch:   # adds a "Run workflow" button
+    inputs:
+      play_test:
+        description: 'Test single-play touchdown clips (4 games of Week 15)'
+        type: boolean
+        default: false
 
 concurrency:   # never two updates at once; a new one waits for the last to finish
   group: nfl-data-update
@@ -34,6 +39,7 @@ jobs:
           # YouTube allows 10,000 units a day: the two main runs (and manual runs) may also fill in older games,
           # the hourly runs only look for this week's games
           YT_BUDGET: ${{ (github.event_name != 'schedule' || github.event.schedule == '17 6,13 * * *') && '4500' || '800' }}
+          HIGHLIGHT_PLAY_TEST: ${{ inputs.play_test && '2026_15_4' || '' }}
       - run: python players.py   # player pages: bio, contract, career stats, depth charts
         continue-on-error: true
       - run: python advanced.py   # air yards, deep / red zone / end zone targets, red zone & goal line carries (first run also fills 2016+)
@@ -44,6 +50,6 @@ jobs:
           git config user.email "piescores-bot@users.noreply.github.com"
           git add manifest.json games
           if [ -d advanced ]; then git add advanced; fi
-          for f in highlights.json players.json.gz players_meta.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in highlights.json players.json.gz players_meta.json play_test.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           git diff --cached --quiet || git commit -m "Add finished games $(date -u +%Y-%m-%d)"
           git push
