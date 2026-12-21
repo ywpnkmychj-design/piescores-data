@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-21T03:10:11Z",
+"updated": "2026-12-21T04:16:05Z",
 "games": [
 {
 "game_id": "2026_01_ARI_LAC",
@@ -2089,7 +2089,7 @@
 "home": "WAS",
 "score_id": 361535,
 "file": "games/2026/2026_15_ATL_WAS.json.gz",
-"sha": "3fde502e3119"
+"sha": "ee9485a7da54"
 },
 {
 "game_id": "2026_15_BAL_PIT",
@@ -2099,7 +2099,7 @@
 "home": "PIT",
 "score_id": 361528,
 "file": "games/2026/2026_15_BAL_PIT.json.gz",
-"sha": "15cfb72c35d0"
+"sha": "4e585821b107"
 },
 {
 "game_id": "2026_15_CHI_BUF",
@@ -2119,7 +2119,7 @@
 "home": "CAR",
 "score_id": 361505,
 "file": "games/2026/2026_15_CIN_CAR.json.gz",
-"sha": "c87e9cbbcd9d"
+"sha": "d453d474687b"
 },
 {
 "game_id": "2026_15_CLE_NYG",
@@ -2129,7 +2129,7 @@
 "home": "NYG",
 "score_id": 361523,
 "file": "games/2026/2026_15_CLE_NYG.json.gz",
-"sha": "95fc9da1a7d3"
+"sha": "ecba0e6a266f"
 },
 {
 "game_id": "2026_15_DAL_LA",
@@ -2159,7 +2159,7 @@
 "home": "TEN",
 "score_id": 361534,
 "file": "games/2026/2026_15_IND_TEN.json.gz",
-"sha": "a566230ed2bc"
+"sha": "38af1bbe6aa3"
 },
 {
 "game_id": "2026_15_JAX_HOU",
