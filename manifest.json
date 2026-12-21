@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-20T19:27:33Z",
+"updated": "2026-12-21T01:41:26Z",
 "games": [
 {
 "game_id": "2026_01_ARI_LAC",
@@ -1389,7 +1389,7 @@
 "home": "CLE",
 "score_id": 361008,
 "file": "games/2026/2026_10_HOU_CLE.json.gz",
-"sha": "11fa0c162f67"
+"sha": "d68d61bd4bb5"
 },
 {
 "game_id": "2026_10_JAX_TEN",
@@ -1399,7 +1399,7 @@
 "home": "TEN",
 "score_id": 361034,
 "file": "games/2026/2026_10_JAX_TEN.json.gz",
-"sha": "47354c3a9376"
+"sha": "bc16ae4dbc6f"
 },
 {
 "game_id": "2026_10_KC_ATL",
@@ -1409,7 +1409,7 @@
 "home": "ATL",
 "score_id": 361002,
 "file": "games/2026/2026_10_KC_ATL.json.gz",
-"sha": "75d6b34c4371"
+"sha": "ba9190d9c926"
 },
 {
 "game_id": "2026_10_LAC_BAL",
@@ -1419,7 +1419,7 @@
 "home": "BAL",
 "score_id": 361003,
 "file": "games/2026/2026_10_LAC_BAL.json.gz",
-"sha": "c4319e62988d"
+"sha": "de09131f2c41"
 },
 {
 "game_id": "2026_10_LA_ARI",
@@ -1429,7 +1429,7 @@
 "home": "ARI",
 "score_id": 361001,
 "file": "games/2026/2026_10_LA_ARI.json.gz",
-"sha": "d1bb82dbc19c"
+"sha": "463fa2c29dbe"
 },
 {
 "game_id": "2026_10_MIA_IND",
@@ -1439,7 +1439,7 @@
 "home": "IND",
 "score_id": 361014,
 "file": "games/2026/2026_10_MIA_IND.json.gz",
-"sha": "bdfd4af30492"
+"sha": "eceafd25846e"
 },
 {
 "game_id": "2026_10_MIN_GB",
@@ -1449,7 +1449,7 @@
 "home": "GB",
 "score_id": 361012,
 "file": "games/2026/2026_10_MIN_GB.json.gz",
-"sha": "6d355f8d373f"
+"sha": "efeca9c80e39"
 },
 {
 "game_id": "2026_10_NE_DET",
@@ -1469,7 +1469,7 @@
 "home": "CIN",
 "score_id": 361007,
 "file": "games/2026/2026_10_PIT_CIN.json.gz",
-"sha": "2391c44a26a8"
+"sha": "9d2a8564cb6e"
 },
 {
 "game_id": "2026_10_SEA_LV",
@@ -1479,7 +1479,7 @@
 "home": "LV",
 "score_id": 361025,
 "file": "games/2026/2026_10_SEA_LV.json.gz",
-"sha": "48f9bd3ca757"
+"sha": "8b58be5e5a18"
 },
 {
 "game_id": "2026_10_SF_DAL",
@@ -1489,7 +1489,7 @@
 "home": "DAL",
 "score_id": 361009,
 "file": "games/2026/2026_10_SF_DAL.json.gz",
-"sha": "87b9ac627901"
+"sha": "1159af27cfa4"
 },
 {
 "game_id": "2026_10_WAS_NYG",
@@ -1509,7 +1509,7 @@
 "home": "KC",
 "score_id": 361116,
 "file": "games/2026/2026_11_ARI_KC.json.gz",
-"sha": "aca7bcea7682"
+"sha": "39a96078eedb"
 },
 {
 "game_id": "2026_11_BAL_CAR",
@@ -1519,7 +1519,7 @@
 "home": "CAR",
 "score_id": 361105,
 "file": "games/2026/2026_11_BAL_CAR.json.gz",
-"sha": "1dbff3e21dfa"
+"sha": "9da83d6b01d7"
 },
 {
 "game_id": "2026_11_CIN_WAS",
@@ -1539,7 +1539,7 @@
 "home": "HOU",
 "score_id": 361113,
 "file": "games/2026/2026_11_IND_HOU.json.gz",
-"sha": "7142d697990a"
+"sha": "968242f9ed24"
 },
 {
 "game_id": "2026_11_JAX_NYG",
@@ -1569,7 +1569,7 @@
 "home": "BUF",
 "score_id": 361104,
 "file": "games/2026/2026_11_MIA_BUF.json.gz",
-"sha": "1c279ce582c6"
+"sha": "845c59978ca2"
 },
 {
 "game_id": "2026_11_MIN_SF",
@@ -1589,7 +1589,7 @@
 "home": "CHI",
 "score_id": 361106,
 "file": "games/2026/2026_11_NO_CHI.json.gz",
-"sha": "69b4533ead7f"
+"sha": "bb2b1f1fa673"
 },
 {
 "game_id": "2026_11_NYJ_LAC",
@@ -2082,6 +2082,26 @@
 "sha": "86fa06e37b8e"
 },
 {
+"game_id": "2026_15_ATL_WAS",
+"season": "2026REG",
+"week": 15,
+"away": "ATL",
+"home": "WAS",
+"score_id": 361535,
+"file": "games/2026/2026_15_ATL_WAS.json.gz",
+"sha": "66976f4bd66f"
+},
+{
+"game_id": "2026_15_BAL_PIT",
+"season": "2026REG",
+"week": 15,
+"away": "BAL",
+"home": "PIT",
+"score_id": 361528,
+"file": "games/2026/2026_15_BAL_PIT.json.gz",
+"sha": "e031962ba553"
+},
+{
 "game_id": "2026_15_CHI_BUF",
 "season": "2026REG",
 "week": 15,
@@ -2090,6 +2110,96 @@
 "score_id": 361504,
 "file": "games/2026/2026_15_CHI_BUF.json.gz",
 "sha": "9ce31ee312cc"
+},
+{
+"game_id": "2026_15_CIN_CAR",
+"season": "2026REG",
+"week": 15,
+"away": "CIN",
+"home": "CAR",
+"score_id": 361505,
+"file": "games/2026/2026_15_CIN_CAR.json.gz",
+"sha": "4d701fe036d2"
+},
+{
+"game_id": "2026_15_CLE_NYG",
+"season": "2026REG",
+"week": 15,
+"away": "CLE",
+"home": "NYG",
+"score_id": 361523,
+"file": "games/2026/2026_15_CLE_NYG.json.gz",
+"sha": "c78a415e69e5"
+},
+{
+"game_id": "2026_15_DAL_LA",
+"season": "2026REG",
+"week": 15,
+"away": "DAL",
+"home": "LAR",
+"score_id": 361532,
+"file": "games/2026/2026_15_DAL_LA.json.gz",
+"sha": "91cb650a877f"
+},
+{
+"game_id": "2026_15_DEN_LV",
+"season": "2026REG",
+"week": 15,
+"away": "DEN",
+"home": "LV",
+"score_id": 361525,
+"file": "games/2026/2026_15_DEN_LV.json.gz",
+"sha": "0a3f8b59217e"
+},
+{
+"game_id": "2026_15_IND_TEN",
+"season": "2026REG",
+"week": 15,
+"away": "IND",
+"home": "TEN",
+"score_id": 361534,
+"file": "games/2026/2026_15_IND_TEN.json.gz",
+"sha": "a566230ed2bc"
+},
+{
+"game_id": "2026_15_JAX_HOU",
+"season": "2026REG",
+"week": 15,
+"away": "JAX",
+"home": "HOU",
+"score_id": 361513,
+"file": "games/2026/2026_15_JAX_HOU.json.gz",
+"sha": "f823bb0d3000"
+},
+{
+"game_id": "2026_15_MIA_GB",
+"season": "2026REG",
+"week": 15,
+"away": "MIA",
+"home": "GB",
+"score_id": 361512,
+"file": "games/2026/2026_15_MIA_GB.json.gz",
+"sha": "25983526b67d"
+},
+{
+"game_id": "2026_15_NO_TB",
+"season": "2026REG",
+"week": 15,
+"away": "NO",
+"home": "TB",
+"score_id": 361533,
+"file": "games/2026/2026_15_NO_TB.json.gz",
+"sha": "0a7935ed1346"
+},
+{
+"game_id": "2026_15_NYJ_ARI",
+"season": "2026REG",
+"week": 15,
+"away": "NYJ",
+"home": "ARI",
+"score_id": 361501,
+"file": "games/2026/2026_15_NYJ_ARI.json.gz",
+"sha": "c8cc5c0b18ff"
 },
 {
 "game_id": "2026_15_SEA_PHI",
