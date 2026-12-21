@@ -2299,7 +2299,19 @@
 },
 "2026_15_MIA_GB": {
 "last": "2026-12-21T08:35:10Z",
-"plays": {},
+"plays": {
+"36151201": {
+"id": "b_8skQF1xaA",
+"player": 21841,
+"title": "Love takes it himself for the Touchdown"
+},
+"36151202": false,
+"36151203": false,
+"36151204": false,
+"36151205": false
+},
+"plays_last": "2026-12-21T21:51:36Z",
+"plays_tries": 1,
 "tries": 1,
 "video": {
 "embeddable": true,
