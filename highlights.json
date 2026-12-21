@@ -1605,8 +1605,24 @@
 "title": "Washington Commanders vs Arizona Cardinals Game Highlights | 2026 NFL Season Week 12"
 }
 },
-"2026_13_BUF_NE": {},
-"2026_13_CAR_MIN": {},
+"2026_13_BUF_NE": {
+"last": "2026-12-21T16:12:27Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "i4tYnf3BbyY",
+"title": "Buffalo Bills vs New England Patriots Game Highlights | 2026 NFL Season Week 13"
+}
+},
+"2026_13_CAR_MIN": {
+"last": "2026-12-21T16:12:28Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "1ptu5AHC09w",
+"title": "Carolina Panthers vs Minnesota Vikings Game Highlights | 2026 NFL Season Week 13"
+}
+},
 "2026_13_CIN_CLE": {
 "last": "2026-12-21T14:13:49Z",
 "tries": 1,
@@ -1616,7 +1632,15 @@
 "title": "Cincinatti Bengals vs. Cleveland Browns Game Highlights | NFL 2026 Season Week 13"
 }
 },
-"2026_13_DAL_SEA": {},
+"2026_13_DAL_SEA": {
+"last": "2026-12-21T16:12:30Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "Oic-NnPrJcU",
+"title": "Dallas Cowboys vs Seattle Seahawks Game Highlights | 2026 NFL Season Week 13"
+}
+},
 "2026_13_DET_ATL": {
 "last": "2026-12-21T14:13:50Z",
 "tries": 1,
@@ -1635,7 +1659,15 @@
 "title": "Green Bay Packers vs. New Orleans Saints Game Highlights | NFL 2026 Season Week 13"
 }
 },
-"2026_13_HOU_PIT": {},
+"2026_13_HOU_PIT": {
+"last": "2026-12-21T16:12:29Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "RwSes5_Izy8",
+"title": "Houston Texans vs Pittsburgh Steelers Game Highlights | 2026 NFL Season Week 13"
+}
+},
 "2026_13_JAX_CHI": {
 "last": "2026-12-21T14:13:52Z",
 "tries": 1,
@@ -1663,10 +1695,42 @@
 "title": "Los Angeles Chargers vs Tampa Bay Buccaneers Highlights | 2026 NFL Season Week 13"
 }
 },
-"2026_13_MIA_DEN": {},
-"2026_13_PHI_ARI": {},
-"2026_13_SF_NYG": {},
-"2026_13_WAS_TEN": {},
+"2026_13_MIA_DEN": {
+"last": "2026-12-21T16:12:25Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "OSeIPtGmx6o",
+"title": "Miami Dolphins vs. Denver Broncos Game Highlights | NFL 2026 Season Week 13"
+}
+},
+"2026_13_PHI_ARI": {
+"last": "2026-12-21T16:12:26Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "ZI_ud5eIe1c",
+"title": "Philadelphia Eagles vs Arizona Cardinals Game Highlights | 2026 NFL Season Week 13"
+}
+},
+"2026_13_SF_NYG": {
+"last": "2026-12-21T16:12:22Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "q3QIHoo82js",
+"title": "San Francisco 49ers vs. New York Giants Game Highlights | NFL 2026 Season Week 13"
+}
+},
+"2026_13_WAS_TEN": {
+"last": "2026-12-21T16:12:23Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "R_bnzX7wLgg",
+"title": "Washington Commanders vs Tennessee Titans Game Highlights | 2026 NFL Season Week 13"
+}
+},
 "2026_14_ATL_CLE": {
 "last": "2026-12-20T01:02:59Z",
 "tries": 1,
@@ -1748,7 +1812,15 @@
 "title": "Los Angeles Rams vs. San Francisco 49ers Game Highlights | NFL 2026 Season Week 14"
 }
 },
-"2026_14_MIN_NE": {},
+"2026_14_MIN_NE": {
+"last": "2026-12-21T16:12:31Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "79_H9Smw_rM",
+"title": "Minnesota Vikings vs New England Patriots Game Highlights | 2026 NFL Season Week 14"
+}
+},
 "2026_14_NO_CAR": {
 "last": "2026-12-20T01:03:03Z",
 "tries": 1,
@@ -1796,7 +1868,17 @@
 },
 "2026_15_ATL_WAS": {
 "last": "2026-12-21T03:10:05Z",
-"plays": {},
+"plays": {
+"36153502": false,
+"36153503": {
+"id": "PtXkmka1cJM",
+"title": "Kyle Pitts right on cue! Gets the TD!!"
+},
+"36153504": false,
+"36153505": false,
+"36153506": false,
+"36153507": false
+},
 "tries": 1,
 "video": {
 "embeddable": true,
@@ -1815,7 +1897,25 @@
 },
 "2026_15_CHI_BUF": {
 "last": "2026-12-20T07:00:37Z",
-"plays": {},
+"plays": {
+"36150401": false,
+"36150402": false,
+"36150403": {
+"id": "jmeryaFyFHY",
+"title": "Josh Allen connects with DJ Moore for an amazing catch and TD!!"
+},
+"36150406": false,
+"36150407": {
+"id": "OZMfc6s_t8c",
+"title": "Now that&#39;s teamwork! TD by Khalil Shakir"
+},
+"36150408": false,
+"36150409": false,
+"36150410": {
+"id": "BWKFC2TfgaM",
+"title": "Clutch pass from Caleb! TD by Burden!"
+}
+},
 "tries": 1,
 "video": {
 "embeddable": true,
@@ -1915,7 +2015,18 @@
 },
 "2026_15_SEA_PHI": {
 "last": "2026-12-20T07:00:36Z",
-"plays": {},
+"plays": {
+"36152603": false,
+"36152606": {
+"id": "oxT4yHFoBfQ",
+"title": "DEVONTA SMITH 73-YARD TD WOW \ud83d\ude33"
+},
+"36152607": false,
+"36152608": {
+"id": "ypimzgAcuBI",
+"title": "Seahawks drive downfield and take the lead. Kupp with the TD!!"
+}
+},
 "tries": 1,
 "video": {
 "embeddable": true,
@@ -1925,7 +2036,21 @@
 },
 "2026_15_SF_LAC": {
 "last": "2026-12-20T01:03:09Z",
-"plays": {},
+"plays": {
+"36152901": false,
+"36152902": {
+"id": "eGk89fQHQyo",
+"title": "Chargers waste no time with an instant response!! TD by Charlie Kolar"
+},
+"36152903": false,
+"36152904": false,
+"36152906": false,
+"36152909": {
+"id": "LzZuQltkqpw",
+"title": "Justin Herbert to Derius Davis for the TD!!"
+},
+"36152910": false
+},
 "tries": 1,
 "video": {
 "embeddable": true,

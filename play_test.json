@@ -6,8 +6,388 @@
   "2026_15_CHI_BUF",
   "2026_15_ATL_WAS"
  ],
- "touchdowns": 0,
- "with_clip": 0,
- "units_used": 4500,
- "plays": []
+ "touchdowns": 25,
+ "with_clip": 8,
+ "units_used": 3309,
+ "errors": [],
+ "plays": [
+  {
+   "game": "2026_15_SF_LAC",
+   "play": "36152901",
+   "name": "Christian McCaffrey",
+   "yards": 50,
+   "query": "Christian McCaffrey touchdown",
+   "match": null,
+   "candidates": [
+    "CHRISTIAN MCCAFFREY SKATES DOWN THE SIDELINE FOR 6!!",
+    "Christian McCaffrey said \u201csee ya!\u201d \ud83d\udc4b",
+    "Go McCaffrey Go!",
+    "laser focus concentration \ud83d\ude24",
+    "Juiceeeeeeee \u203c\ufe0f",
+    "San Francisco 49ers vs Los Angeles Chargers Highlights | 2026 NFL Season Week 15",
+    "Brock Purdy Every Throw &amp; Run | Week 15"
+   ]
+  },
+  {
+   "game": "2026_15_SF_LAC",
+   "play": "36152902",
+   "name": "Charlie Kolar",
+   "yards": 1,
+   "query": "Charlie Kolar touchdown",
+   "match": {
+    "id": "eGk89fQHQyo",
+    "title": "Chargers waste no time with an instant response!! TD by Charlie Kolar"
+   },
+   "candidates": [
+    "Chargers waste no time with an instant response!! TD by Charlie Kolar",
+    "JUSTIN HERBERT FINDS CHARLIE KOLAR FOR THE TD WHILE HE\u2019S FALLING \ud83d\ude31",
+    "San Francisco 49ers vs Los Angeles Chargers Highlights | 2026 NFL Season Week 15"
+   ]
+  },
+  {
+   "game": "2026_15_SF_LAC",
+   "play": "36152903",
+   "name": "Kaelon Black",
+   "yards": 8,
+   "query": "Kaelon Black touchdown",
+   "match": null,
+   "candidates": [
+    "Kaelon Black doing what he does best!",
+    "San Francisco 49ers vs Los Angeles Chargers Highlights | 2026 NFL Season Week 15"
+   ]
+  },
+  {
+   "game": "2026_15_SF_LAC",
+   "play": "36152904",
+   "name": "George Kittle",
+   "yards": 6,
+   "query": "George Kittle touchdown",
+   "match": null,
+   "candidates": [
+    "Every Kittle thing is gonna be alright!!",
+    "San Francisco 49ers vs Los Angeles Chargers Highlights | 2026 NFL Season Week 15",
+    "Brock Purdy Every Throw &amp; Run | Week 15"
+   ]
+  },
+  {
+   "game": "2026_15_SF_LAC",
+   "play": "36152906",
+   "name": "Kyle Juszczyk",
+   "yards": 6,
+   "query": "Kyle Juszczyk touchdown",
+   "match": null,
+   "candidates": [
+    "San Francisco 49ers vs Los Angeles Chargers Highlights | 2026 NFL Season Week 15"
+   ]
+  },
+  {
+   "game": "2026_15_SF_LAC",
+   "play": "36152909",
+   "name": "Derius Davis",
+   "yards": 14,
+   "query": "Derius Davis touchdown",
+   "match": {
+    "id": "LzZuQltkqpw",
+    "title": "Justin Herbert to Derius Davis for the TD!!"
+   },
+   "candidates": [
+    "Justin Herbert to Derius Davis for the TD!!",
+    "San Francisco 49ers vs Los Angeles Chargers Highlights | 2026 NFL Season Week 15"
+   ]
+  },
+  {
+   "game": "2026_15_SF_LAC",
+   "play": "36152910",
+   "name": "Donte Jackson",
+   "yards": 54,
+   "query": "Donte Jackson touchdown",
+   "match": null,
+   "candidates": [
+    "That was insane!! FG block by Avery Smith and Donte Jackson with the scoop and score",
+    "Wild play!! The Chargers block the kick and return for a TD.",
+    "San Francisco 49ers vs Los Angeles Chargers Highlights | 2026 NFL Season Week 15",
+    "Brock Purdy Every Throw &amp; Run | Week 15"
+   ]
+  },
+  {
+   "game": "2026_15_SEA_PHI",
+   "play": "36152603",
+   "name": "Joe Milton III",
+   "yards": 16,
+   "query": "Joe Milton III touchdown",
+   "match": null,
+   "candidates": [
+    "he said &quot;I&#39;ll take it myself&quot; \ud83d\ude24",
+    "Milton launches it and Smith hauls it in for another 6!! \ud83c\udfc8",
+    "coach was jumping for joy \ud83d\ude01",
+    "Seattle Seahawks vs Philadelphia Eagles Game Highlights | 2026 NFL Season Week 15",
+    "Mr. Rocket put the rockets on his feet!! \ud83d\ude80",
+    "Joe Milton Every Throw &amp; Run | Week 15",
+    "Best Plays From Sunday! | 2026 NFL Season Week 15",
+    "Elite Tom Brady commentary \ud83d\ude2d",
+    "SEASON ON THE LINE...CAN THE EAGLES SLAY THE GIANT? | Seahawks vs Eagles Week 15 Crazy Ending",
+    "Spencer Rattler Highlights vs. Tampa Bay Buccaneers | 2026 Regular Season Regular Season Week 15"
+   ]
+  },
+  {
+   "game": "2026_15_SEA_PHI",
+   "play": "36152606",
+   "name": "DeVonta Smith",
+   "yards": 73,
+   "query": "DeVonta Smith touchdown",
+   "match": {
+    "id": "oxT4yHFoBfQ",
+    "title": "DEVONTA SMITH 73-YARD TD WOW \ud83d\ude33"
+   },
+   "candidates": [
+    "DEVONTA SMITH 73-YARD TD WOW \ud83d\ude33",
+    "Milton launches it and Smith hauls it in for another 6!! \ud83c\udfc8",
+    "And that&#39;s a Touchdown for Seattle! JSN is just too smooth with it \ud83d\ude2e\u200d\ud83d\udca8",
+    "Seattle Seahawks vs Philadelphia Eagles Game Highlights | 2026 NFL Season Week 15",
+    "Best Plays From Sunday! | 2026 NFL Season Week 15",
+    "SEASON ON THE LINE...CAN THE EAGLES SLAY THE GIANT? | Seahawks vs Eagles Week 15 Crazy Ending",
+    "Joe Milton Every Throw &amp; Run | Week 15"
+   ]
+  },
+  {
+   "game": "2026_15_SEA_PHI",
+   "play": "36152607",
+   "name": "Jaxon Smith-Njigba",
+   "yards": 15,
+   "query": "Jaxon Smith-Njigba touchdown",
+   "match": null,
+   "candidates": [
+    "And that&#39;s a Touchdown for Seattle! JSN is just too smooth with it \ud83d\ude2e\u200d\ud83d\udca8",
+    "JSN caught a vibe \ud83d\ude2d\ud83d\udd25",
+    "vroom vroom \u203c\ufe0f",
+    "Seattle Seahawks vs Philadelphia Eagles Game Highlights | 2026 NFL Season Week 15",
+    "Best Plays From Sunday! | 2026 NFL Season Week 15",
+    "SEASON ON THE LINE...CAN THE EAGLES SLAY THE GIANT? | Seahawks vs Eagles Week 15 Crazy Ending",
+    "Sam Darnold Every Throw &amp; Run | Week 15"
+   ]
+  },
+  {
+   "game": "2026_15_SEA_PHI",
+   "play": "36152608",
+   "name": "Cooper Kupp",
+   "yards": 4,
+   "query": "Cooper Kupp touchdown",
+   "match": {
+    "id": "ypimzgAcuBI",
+    "title": "Seahawks drive downfield and take the lead. Kupp with the TD!!"
+   },
+   "candidates": [
+    "Seahawks drive downfield and take the lead. Kupp with the TD!!",
+    "\ud83d\udde3\ufe0f COOOOOOP",
+    "Seattle Seahawks vs Philadelphia Eagles Game Highlights | 2026 NFL Season Week 15",
+    "Best Plays From Sunday! | 2026 NFL Season Week 15",
+    "Sam Darnold Every Throw &amp; Run | Week 15"
+   ]
+  },
+  {
+   "game": "2026_15_CHI_BUF",
+   "play": "36150401",
+   "name": "Kyle Monangai",
+   "yards": 18,
+   "query": "Kyle Monangai touchdown",
+   "match": null,
+   "candidates": [
+    "Monangai makes it look easy! Bears get on the Board!!",
+    "Chicago Bears vs Buffalo Bills Game Highlights | 2026 NFL Season Week 15",
+    "Best Plays From Sunday! | 2026 NFL Season Week 15"
+   ]
+  },
+  {
+   "game": "2026_15_CHI_BUF",
+   "play": "36150402",
+   "name": "Caleb Williams",
+   "yards": 24,
+   "query": "Caleb Williams touchdown",
+   "match": null,
+   "candidates": [
+    "When in doubt, let Caleb take it to the house!",
+    "Chicago Bears vs Buffalo Bills Game Highlights | 2026 NFL Season Week 15",
+    "Clutch pass from Caleb! TD by Burden!",
+    "He\u2019s got wheels \ud83c\udfce\ufe0f",
+    "Dallas Cowboys vs. Los Angeles Rams Game Highlights | 2026 NFL Season Week 15",
+    "Lawrence OUT vs. Texans + Game Picks | The NFL Report",
+    "Miami Dolphins vs Green Bay Packers Game Highlights | 2026 NFL Season Week 15"
+   ]
+  },
+  {
+   "game": "2026_15_CHI_BUF",
+   "play": "36150403",
+   "name": "DJ Moore",
+   "yards": 22,
+   "query": "DJ Moore touchdown",
+   "match": {
+    "id": "jmeryaFyFHY",
+    "title": "Josh Allen connects with DJ Moore for an amazing catch and TD!!"
+   },
+   "candidates": [
+    "Josh Allen connects with DJ Moore for an amazing catch and TD!!",
+    "Buffalo Bills are on the board \ud83e\uddac",
+    "Chicago Bears vs Buffalo Bills Game Highlights | 2026 NFL Season Week 15",
+    "Mahomes vs. Burrow! Kansas City Chiefs vs. Cincinnati Bengals FULL GAME | NFL 2026 Season Week 14"
+   ]
+  },
+  {
+   "game": "2026_15_CHI_BUF",
+   "play": "36150406",
+   "name": "DJ Moore",
+   "yards": 4,
+   "query": "DJ Moore touchdown",
+   "match": null,
+   "candidates": [
+    "Josh Allen connects with DJ Moore for an amazing catch and TD!!",
+    "Buffalo Bills are on the board \ud83e\uddac",
+    "Chicago Bears vs Buffalo Bills Game Highlights | 2026 NFL Season Week 15",
+    "Mahomes vs. Burrow! Kansas City Chiefs vs. Cincinnati Bengals FULL GAME | NFL 2026 Season Week 14"
+   ]
+  },
+  {
+   "game": "2026_15_CHI_BUF",
+   "play": "36150407",
+   "name": "Khalil Shakir",
+   "yards": 36,
+   "query": "Khalil Shakir touchdown",
+   "match": {
+    "id": "OZMfc6s_t8c",
+    "title": "Now that&#39;s teamwork! TD by Khalil Shakir"
+   },
+   "candidates": [
+    "Now that&#39;s teamwork! TD by Khalil Shakir",
+    "Chicago Bears vs Buffalo Bills Game Highlights | 2026 NFL Season Week 15",
+    "Josh Allen connects with DJ Moore for an amazing catch and TD!!",
+    "Josh Allen Every Throw &amp; Run | Week 15"
+   ]
+  },
+  {
+   "game": "2026_15_CHI_BUF",
+   "play": "36150408",
+   "name": "D'Andre Swift",
+   "yards": 2,
+   "query": "D'Andre Swift touchdown",
+   "match": null,
+   "candidates": [
+    "Bears waste no time getting that TD back",
+    "Chicago Bears vs Buffalo Bills Game Highlights | 2026 NFL Season Week 15"
+   ]
+  },
+  {
+   "game": "2026_15_CHI_BUF",
+   "play": "36150409",
+   "name": "Keon Coleman",
+   "yards": 10,
+   "query": "Keon Coleman touchdown",
+   "match": null,
+   "candidates": [
+    "Chicago Bears vs Buffalo Bills Game Highlights | 2026 NFL Season Week 15",
+    "Best Plays From Sunday! | 2026 NFL Season Week 15",
+    "Josh Allen Every Throw &amp; Run | Week 15"
+   ]
+  },
+  {
+   "game": "2026_15_CHI_BUF",
+   "play": "36150410",
+   "name": "Luther Burden III",
+   "yards": 7,
+   "query": "Luther Burden III touchdown",
+   "match": {
+    "id": "BWKFC2TfgaM",
+    "title": "Clutch pass from Caleb! TD by Burden!"
+   },
+   "candidates": [
+    "Clutch pass from Caleb! TD by Burden!",
+    "Chicago Bears vs Buffalo Bills Game Highlights | 2026 NFL Season Week 15",
+    "Lawrence OUT vs. Texans + Game Picks | The NFL Report"
+   ]
+  },
+  {
+   "game": "2026_15_ATL_WAS",
+   "play": "36153502",
+   "name": "Treylon Burks",
+   "yards": 13,
+   "query": "Treylon Burks touchdown",
+   "match": null,
+   "candidates": [
+    "Jayden Daniels lasers it to Treylon Burks!! Commanders get on the board! \ud83c\udfc8",
+    "Atlanta Falcons vs Washington Commanders Game Highlights | 2026 NFL Season Week 15",
+    "Best Plays From Sunday! | 2026 NFL Season Week 15"
+   ]
+  },
+  {
+   "game": "2026_15_ATL_WAS",
+   "play": "36153503",
+   "name": "Kyle Pitts",
+   "yards": 7,
+   "query": "Kyle Pitts touchdown",
+   "match": {
+    "id": "PtXkmka1cJM",
+    "title": "Kyle Pitts right on cue! Gets the TD!!"
+   },
+   "candidates": [
+    "Kyle Pitts right on cue! Gets the TD!!",
+    "Atlanta Falcons vs Washington Commanders Game Highlights | 2026 NFL Season Week 15",
+    "ANDY DALTON TALK TO ME NICEEEEEE! Falcons vs Commanders Week 15 CRAZY Ending",
+    "Andy Dalton Highlights vs. Washington Commanders | 2026 Regular Season Regular Season Week 15",
+    "Best Plays From Sunday! | 2026 NFL Season Week 15"
+   ]
+  },
+  {
+   "game": "2026_15_ATL_WAS",
+   "play": "36153504",
+   "name": "Sonny Styles",
+   "yards": 57,
+   "query": "Sonny Styles touchdown",
+   "match": null,
+   "candidates": [
+    "SONNY SCORES WITH STYLE!!",
+    "Atlanta Falcons vs Washington Commanders Game Highlights | 2026 NFL Season Week 15",
+    "Best Plays From Sunday! | 2026 NFL Season Week 15",
+    "Andy Dalton Highlights vs. Washington Commanders | 2026 Regular Season Regular Season Week 15",
+    "ANDY DALTON TALK TO ME NICEEEEEE! Falcons vs Commanders Week 15 CRAZY Ending"
+   ]
+  },
+  {
+   "game": "2026_15_ATL_WAS",
+   "play": "36153505",
+   "name": "Jahan Dotson",
+   "yards": 15,
+   "query": "Jahan Dotson touchdown",
+   "match": null,
+   "candidates": [
+    "Dotson wide open in the endzone!!",
+    "Atlanta Falcons vs Washington Commanders Game Highlights | 2026 NFL Season Week 15",
+    "Best Plays From Sunday! | 2026 NFL Season Week 15",
+    "Andy Dalton Highlights vs. Washington Commanders | 2026 Regular Season Regular Season Week 15"
+   ]
+  },
+  {
+   "game": "2026_15_ATL_WAS",
+   "play": "36153506",
+   "name": "Antonio Williams",
+   "yards": 21,
+   "query": "Antonio Williams touchdown",
+   "match": null,
+   "candidates": [
+    "Atlanta Falcons vs Washington Commanders Game Highlights | 2026 NFL Season Week 15",
+    "Bryce Young&#39;s best plays from 4-TD game | Week 15",
+    "Best Plays From Sunday! | 2026 NFL Season Week 15"
+   ]
+  },
+  {
+   "game": "2026_15_ATL_WAS",
+   "play": "36153507",
+   "name": "Zachariah Branch",
+   "yards": 29,
+   "query": "Zachariah Branch touchdown",
+   "match": null,
+   "candidates": [
+    "Atlanta Falcons vs Washington Commanders Game Highlights | 2026 NFL Season Week 15",
+    "Andy Dalton Highlights vs. Washington Commanders | 2026 Regular Season Regular Season Week 15",
+    "ANDY DALTON TALK TO ME NICEEEEEE! Falcons vs Commanders Week 15 CRAZY Ending"
+   ]
+  }
+ ]
 }
