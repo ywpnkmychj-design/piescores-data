@@ -35,7 +35,7 @@ NICK = {
     'TB': 'Buccaneers', 'TEN': 'Titans', 'WAS': 'Commanders',
 }
 
-FALLBACK = 6   # per-player searches allowed per game for touchdowns the game search missed
+FALLBACK = 2   # per-player searches allowed per game for touchdowns the game search missed
 
 # ---------- matching a short clip's title to a touchdown ----------
 CLIP_SKIP = ('game highlights', 'highlights |', 'highlights vs', 'every throw', 'best plays', 'full game', 'the nfl report',
@@ -80,7 +80,7 @@ def clip_score(title, name, yards, others):
             return 0
     return s
 
-def clip_assign(plays, pool, all_names, used=()):
+def clip_assign(plays, pool, all_names, used=(), times=None):
     """plays: [(pid, name, yards)], pool: {vid: title}. Greedy best pairs; a player with 2+ TDs needs the distance."""
     names = list(all_names)
     count = {n: names.count(n) for n in names}
@@ -96,6 +96,30 @@ def clip_assign(plays, pool, all_names, used=()):
     for s, pid, vid in pairs:
         if pid in out or vid in used: continue
         out[pid] = vid; used.add(vid)
+    # a player with 2+ TDs whose clips don't give the distance: if there is one scoring clip per touchdown,
+    # match them in order (the NFL posts each clip minutes after the play, so the earlier clip is the earlier TD)
+    times = times or {}
+    for n in [x for x in dict.fromkeys(names) if count[x] > 1]:
+        open_ = sorted([(pid, y) for pid, nn, y in plays if nn == n and pid not in out],
+                       key=lambda p: int(p[0]) if str(p[0]).isdigit() else 0)   # scoring play IDs run in game order
+        if len(open_) < 2:
+            continue
+        others = [o for o in names if o != n]
+        c = [vid for vid, t in pool.items() if vid not in used and clip_score(t, n, None, others) >= 5]
+        if len(c) == len(open_) and all(times.get(v) for v in c):
+            for (pid, _), vid in zip(open_, sorted(c, key=lambda v: times[v])):
+                out[pid] = vid; used.add(vid)
+    # otherwise one clip that doesn't say which TD: show it on each of his touchdowns still without one
+    loose = {}
+    for pid, n, y in plays:
+        if pid in out or count[n] < 2: continue
+        if n not in loose:
+            c = [(clip_score(t, n, y, [o for o in names if o != n]), vid) for vid, t in pool.items() if vid not in used]
+            c = [x for x in c if x[0] >= 3]
+            loose[n] = max(c)[1] if c else None
+        if loose[n]:
+            out[pid] = loose[n]
+    used.update(v for v in loose.values() if v)
     return out
 
 
@@ -131,7 +155,8 @@ class Finder:
                                    'publishedBefore': before.strftime('%Y-%m-%dT00:00:00Z')}, 100)
         if res is None:
             return None
-        return [{'id': it['id']['videoId'], 'title': it['snippet']['title']} for it in res.get('items', [])
+        return [{'id': it['id']['videoId'], 'title': it['snippet']['title'], 'at': it['snippet'].get('publishedAt', '')}
+                for it in res.get('items', [])
                 if it.get('id', {}).get('videoId')]
 
     def _embeddable(self, vid):
@@ -189,7 +214,7 @@ class Finder:
                     self.log.append(f'{game_id}: {hit["title"]}')
         testing = self._in_test(game_id)
         if (PLAYS or testing) and self.key:
-            self._plays(rec.setdefault('plays', {}), game_id, away, home, gameday, scoring_plays, testing, now)
+            self._plays(rec, game_id, away, home, gameday, scoring_plays, testing, now)
         out = {}
         if rec.get('video'):
             out['Game'] = rec['video']
@@ -199,25 +224,37 @@ class Finder:
                 out['Plays'] = p
         return out or None
 
-    def _plays(self, plays, game_id, away, home, gameday, scoring_plays, testing, now):
+    def _plays(self, rec, game_id, away, home, gameday, scoring_plays, testing, now):
         """Touchdown clips. One wide search per game (50 results), then a search per player only for the
-        touchdowns still without a clip (at most FALLBACK per game). Field goals are never looked up."""
+        touchdowns still without a clip (at most FALLBACK per game). Field goals are never looked up.
+        The NFL posts some clips hours after the game, so touchdowns still without one are looked for again
+        (at most 3 tries per game, 8+ hours apart, within 4 days of the game)."""
+        plays = rec.setdefault('plays', {})
         tds = [sp for sp in scoring_plays if sp.get('kind') == 'touchdown' and sp.get('name')]
         names = [sp['name'] for sp in tds]
-        todo = tds if testing else [sp for sp in tds if str(sp['ScoringPlayID']) not in plays]
-        if not todo or (not testing and (now.date() - gameday).days > 4):
-            return
+        if testing:
+            todo = tds
+        else:
+            todo = [sp for sp in tds if not plays.get(str(sp['ScoringPlayID']))]
+            if not todo or (now.date() - gameday).days > 4 or rec.get('plays_tries', 0) >= 3:
+                return
+            last = rec.get('plays_last')
+            if last and (now - datetime.datetime.strptime(last, '%Y-%m-%dT%H:%M:%SZ')).total_seconds() < 8 * 3600:
+                return
         end = gameday + datetime.timedelta(days=4)
         used = set() if testing else {v['id'] for v in plays.values() if v}
-        pool, stage = {}, {}
+        pool, stage, times = {}, {}, {}
         q = f'{NICK.get(away, away)} {NICK.get(home, home)} touchdown'
         found = self._search(q, gameday, end, 50)
         if found is None:
             if testing:
                 self.test_log.append({'game': game_id, 'note': 'not searched: YouTube allowance used up'})
             return
+        rec['plays_last'] = now.strftime('%Y-%m-%dT%H:%M:%SZ')
+        rec['plays_tries'] = rec.get('plays_tries', 0) + 1
         pool.update({v['id']: v['title'] for v in found})
-        res = clip_assign([(str(sp['ScoringPlayID']), sp['name'], sp.get('length')) for sp in todo], pool, names, used)
+        times.update({v['id']: v.get('at', '') for v in found})
+        res = clip_assign([(str(sp['ScoringPlayID']), sp['name'], sp.get('length')) for sp in todo], pool, names, used, times)
         for pid in res:
             stage[pid] = 'game search'
         searched = []
@@ -230,12 +267,13 @@ class Finder:
                 break
             searched.append(name)
             pool.update({v['id']: v['title'] for v in more})
-            res = clip_assign([(str(s2['ScoringPlayID']), s2['name'], s2.get('length')) for s2 in todo], pool, names, used)
+            times.update({v['id']: v.get('at', '') for v in more})
+            res = clip_assign([(str(s2['ScoringPlayID']), s2['name'], s2.get('length')) for s2 in todo], pool, names, used, times)
             for p2 in res:
                 stage.setdefault(p2, 'player search')
         for sp in todo:
             pid = str(sp['ScoringPlayID'])
-            hit = {'id': res[pid], 'title': pool[res[pid]]} if pid in res else None
+            hit = {'id': res[pid], 'title': pool[res[pid]], 'player': sp.get('player')} if pid in res else None
             plays[pid] = hit or False   # False = searched, no clip
             if testing:
                 self.test_log.append({'game': game_id, 'play': pid, 'name': sp['name'], 'yards': sp.get('length'),

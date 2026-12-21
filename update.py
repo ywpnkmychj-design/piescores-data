@@ -577,7 +577,7 @@ def scoring_list(row):
         else:
             continue   # touchdowns only: no field goal clips
         out.append({'ScoringPlayID': sd['ScoringPlayID'], 'name': names.get(sd.get('PlayerID'), ''), 'kind': kind,
-                    'length': sd.get('Length')})
+                    'length': sd.get('Length'), 'player': sd.get('PlayerID')})
     return out
 
 def main():
