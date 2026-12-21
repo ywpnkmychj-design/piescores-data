@@ -1617,9 +1617,33 @@
 "title": "Cleveland Browns vs. New York Giants Game Highlights | 2026 NFL Season Week 15"
 }
 },
-"2026_15_DAL_LA": {},
-"2026_15_DEN_LV": {},
-"2026_15_DET_MIN": {},
+"2026_15_DAL_LA": {
+"last": "2026-12-21T08:35:12Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "gPC2OFY3g_s",
+"title": "Dallas Cowboys vs. Los Angeles Rams Game Highlights | 2026 NFL Season Week 15"
+}
+},
+"2026_15_DEN_LV": {
+"last": "2026-12-21T08:35:13Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "gkGh-ljz17E",
+"title": "Denver Broncos vs Las Vegas Raiders Game Highlights | 2026 NFL Season Week 15"
+}
+},
+"2026_15_DET_MIN": {
+"last": "2026-12-21T08:35:14Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "y_EQCXt68iE",
+"title": "Detroit Lions vs Minnesota Vikings Game Highlights | 2026 NFL Season Week 15"
+}
+},
 "2026_15_IND_TEN": {
 "last": "2026-12-21T04:16:02Z",
 "tries": 1,
@@ -1629,10 +1653,42 @@
 "title": "Indianapolis Colts vs Tennessee Titans Game Highlights | 2026 NFL Season Week 15"
 }
 },
-"2026_15_JAX_HOU": {},
-"2026_15_MIA_GB": {},
-"2026_15_NO_TB": {},
-"2026_15_NYJ_ARI": {},
+"2026_15_JAX_HOU": {
+"last": "2026-12-21T08:35:09Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "7sLxoapGr04",
+"title": "Jacksonville Jaguars vs Houston Texans Game Highlights | 2026 NFL Season Week 15"
+}
+},
+"2026_15_MIA_GB": {
+"last": "2026-12-21T08:35:10Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "Oy1MzTjWU7M",
+"title": "Miami Dolphins vs Green Bay Packers Game Highlights | 2026 NFL Season Week 15"
+}
+},
+"2026_15_NO_TB": {
+"last": "2026-12-21T08:35:11Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "J7BMtjDnn74",
+"title": "New Orleans Saints vs. Tampa Bay Buccaneers Game Highlights | 2026 NFL Season Week 15"
+}
+},
+"2026_15_NYJ_ARI": {
+"last": "2026-12-21T08:35:12Z",
+"tries": 1,
+"video": {
+"embeddable": true,
+"id": "T1DK0XWFrQI",
+"title": "New York Jets vs Arizona Cardinals Game Highlights | 2026 NFL Season Week 15"
+}
+},
 "2026_15_SEA_PHI": {
 "last": "2026-12-20T07:00:36Z",
 "plays": {},
