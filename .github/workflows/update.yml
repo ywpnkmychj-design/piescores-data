@@ -39,6 +39,7 @@ jobs:
           # YouTube allows 10,000 units a day: the two main runs (and manual runs) may also fill in older games,
           # the hourly runs only look for this week's games
           YT_BUDGET: ${{ (github.event_name != 'schedule' || github.event.schedule == '17 6,13 * * *') && '4500' || '800' }}
+          HIGHLIGHT_PLAYS: '1'   # touchdown clips for this week's games (Dec 2026)
           HIGHLIGHT_PLAY_TEST: ${{ inputs.play_test && '2026_15_4' || '' }}
       - run: python players.py   # player pages: bio, contract, career stats, depth charts
         continue-on-error: true
