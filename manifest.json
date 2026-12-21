@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-21T05:08:14Z",
+"updated": "2026-12-21T07:33:58Z",
 "games": [
 {
 "game_id": "2026_01_ARI_LAC",
@@ -2099,7 +2099,7 @@
 "home": "PIT",
 "score_id": 361528,
 "file": "games/2026/2026_15_BAL_PIT.json.gz",
-"sha": "4e585821b107"
+"sha": "9b046216ed89"
 },
 {
 "game_id": "2026_15_CHI_BUF",
@@ -2150,6 +2150,16 @@
 "score_id": 361525,
 "file": "games/2026/2026_15_DEN_LV.json.gz",
 "sha": "0a3f8b59217e"
+},
+{
+"game_id": "2026_15_DET_MIN",
+"season": "2026REG",
+"week": 15,
+"away": "DET",
+"home": "MIN",
+"score_id": 361520,
+"file": "games/2026/2026_15_DET_MIN.json.gz",
+"sha": "88929ca7d8f4"
 },
 {
 "game_id": "2026_15_IND_TEN",
