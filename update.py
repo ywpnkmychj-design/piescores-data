@@ -574,10 +574,8 @@ def scoring_list(row):
         t = sd.get('ScoringType', '')
         if t.endswith('Touchdown') and t != 'PassingTouchdown':
             kind = 'touchdown'
-        elif t == 'FieldGoalMade':
-            kind = 'field goal'
         else:
-            continue
+            continue   # touchdowns only: no field goal clips
         out.append({'ScoringPlayID': sd['ScoringPlayID'], 'name': names.get(sd.get('PlayerID'), ''), 'kind': kind,
                     'length': sd.get('Length')})
     return out

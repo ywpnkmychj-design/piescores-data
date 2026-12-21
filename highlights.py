@@ -19,6 +19,10 @@ NFL_CHANNEL = 'UCDVYQ4Zhbm3S2dlz7P1GBDg'   # youtube.com/@NFL
 BUDGET = int(os.environ.get('YT_BUDGET', '4500'))   # units per run (two runs a day)
 RESERVE = 1600   # units kept for recent games in each run (about 15 games)
 PLAYS = os.environ.get('HIGHLIGHT_PLAYS', '0') == '1'   # Phase 2: single-play clips (off until reviewed)
+# Test run for single-play clips, e.g. "2026_15_4" = the first 4 games of 2026 Week 15 (touchdowns only).
+# Writes play_test.json with every search and candidate title so the matches can be checked by hand.
+PLAY_TEST = os.environ.get('HIGHLIGHT_PLAY_TEST', '').strip()
+TEST_PATH = os.path.join(HERE, 'play_test.json')
 API = 'https://www.googleapis.com/youtube/v3/'
 
 NICK = {
@@ -37,6 +41,8 @@ class Finder:
         self.data = json.load(open(PATH)) if os.path.exists(PATH) else {}
         self.spent = 0
         self.log = []
+        self.test_games = []   # game ids used by the play-clip test
+        self.test_log = []
 
     # ---------- YouTube calls ----------
     def _get(self, endpoint, params, cost):
@@ -116,17 +122,31 @@ class Finder:
                     hit['embeddable'] = self._embeddable(hit['id'])
                     rec['video'] = hit
                     self.log.append(f'{game_id}: {hit["title"]}')
-        if PLAYS and self.key and 'video' in rec:
+        testing = self._in_test(game_id)
+        if (PLAYS or testing) and self.key:
             plays = rec.setdefault('plays', {})
+            results = {}   # one search per player per game covers all of his touchdowns
             for sp in scoring_plays:
+                if sp.get('kind') != 'touchdown':
+                    continue   # touchdowns only: no field goal clips
                 pid = str(sp['ScoringPlayID'])
-                if pid in plays or not sp.get('name') or (now.date() - gameday).days > 4:
+                if (pid in plays and not testing) or not sp.get('name'):
                     continue
-                found = self._search(f'{sp["name"]} {sp["kind"]}', gameday, gameday + datetime.timedelta(days=4), 10)
+                if not testing and (now.date() - gameday).days > 4:
+                    continue
+                name = sp['name']
+                if name not in results:
+                    q = f'{name} touchdown'
+                    results[name] = (q, self._search(q, gameday, gameday + datetime.timedelta(days=4), 10))
+                q, found = results[name]
                 if found is None:
                     break
-                hit = next((v for v in found if self._play_match(v['title'], sp['name'], sp.get('length'))), None)
+                taken = {v['id'] for k, v in plays.items() if v and k != pid}
+                hit = next((v for v in found if v['id'] not in taken and self._play_match(v['title'], name, sp.get('length'))), None)
                 plays[pid] = hit or False   # False = searched, no clip
+                if testing:
+                    self.test_log.append({'game': game_id, 'play': pid, 'name': name, 'yards': sp.get('length'), 'query': q,
+                                          'match': hit, 'candidates': [v['title'] for v in found]})
         out = {}
         if rec.get('video'):
             out['Game'] = rec['video']
@@ -136,6 +156,26 @@ class Finder:
                 out['Plays'] = p
         return out or None
 
+    def _in_test(self, game_id):
+        if not PLAY_TEST:
+            return False
+        try:
+            season, week, n = PLAY_TEST.split('_')
+        except ValueError:
+            return False
+        if not game_id.startswith(f'{season}_{int(week):02d}_'):
+            return False
+        if game_id in self.test_games:
+            return True
+        if len(self.test_games) >= int(n):
+            return False
+        self.test_games.append(game_id)
+        return True
+
     def save(self):
         json.dump(self.data, open(PATH, 'w'), indent=0, sort_keys=True)
+        if PLAY_TEST:
+            found = sum(1 for t in self.test_log if t['match'])
+            json.dump({'test': PLAY_TEST, 'games': self.test_games, 'touchdowns': len(self.test_log), 'with_clip': found,
+                       'units_used': self.spent, 'plays': self.test_log}, open(TEST_PATH, 'w'), indent=1)
         print(f'highlights: {self.spent} YouTube units used' + (''.join('\n  ' + x for x in self.log) if self.log else ''))
