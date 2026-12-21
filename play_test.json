@@ -6,8 +6,8 @@
   "2026_15_CHI_BUF",
   "2026_15_ATL_WAS"
  ],
- "touchdowns": 25,
- "with_clip": 19,
+ "touchdowns": 11,
+ "with_clip": 9,
  "units_used": 4500,
  "errors": [
   "YouTube error: HTTP Error 429: Too Many Requests"
@@ -139,155 +139,11 @@
   },
   {
    "game": "2026_15_CHI_BUF",
-   "play": "36150401",
-   "name": "Kyle Monangai",
-   "yards": 18,
-   "match": {
-    "id": "lE1qGYps-lo",
-    "title": "Monangai makes it look easy! Bears get on the Board!!",
-    "player": 25952
-   },
-   "found_by": "game search"
-  },
-  {
-   "game": "2026_15_CHI_BUF",
-   "play": "36150402",
-   "name": "Caleb Williams",
-   "yards": 24,
-   "match": {
-    "id": "Uo9oVW984KE",
-    "title": "When in doubt, let Caleb take it to the house!",
-    "player": 24927
-   },
-   "found_by": "game search"
-  },
-  {
-   "game": "2026_15_CHI_BUF",
-   "play": "36150403",
-   "name": "DJ Moore",
-   "yards": 22,
-   "match": {
-    "id": "jmeryaFyFHY",
-    "title": "Josh Allen connects with DJ Moore for an amazing catch and TD!!",
-    "player": 19844
-   },
-   "found_by": "game search"
-  },
-  {
-   "game": "2026_15_CHI_BUF",
-   "play": "36150406",
-   "name": "DJ Moore",
-   "yards": 4,
-   "match": {
-    "id": "jmeryaFyFHY",
-    "title": "Josh Allen connects with DJ Moore for an amazing catch and TD!!",
-    "player": 19844
-   },
-   "found_by": "game search"
-  },
-  {
-   "game": "2026_15_CHI_BUF",
-   "play": "36150407",
-   "name": "Khalil Shakir",
-   "yards": 36,
-   "match": {
-    "id": "OZMfc6s_t8c",
-    "title": "Now that&#39;s teamwork! TD by Khalil Shakir",
-    "player": 23227
-   },
-   "found_by": "player search"
-  },
-  {
-   "game": "2026_15_CHI_BUF",
-   "play": "36150408",
-   "name": "D'Andre Swift",
-   "yards": 2,
-   "match": null,
-   "found_by": null
-  },
-  {
-   "game": "2026_15_CHI_BUF",
-   "play": "36150409",
-   "name": "Keon Coleman",
-   "yards": 10,
-   "match": null,
-   "found_by": null
-  },
-  {
-   "game": "2026_15_CHI_BUF",
-   "play": "36150410",
-   "name": "Luther Burden III",
-   "yards": 7,
-   "match": {
-    "id": "BWKFC2TfgaM",
-    "title": "Clutch pass from Caleb! TD by Burden!",
-    "player": 26044
-   },
-   "found_by": "game search"
+   "note": "not searched: YouTube allowance used up"
   },
   {
    "game": "2026_15_ATL_WAS",
-   "play": "36153502",
-   "name": "Treylon Burks",
-   "yards": 13,
-   "match": {
-    "id": "oY9GYH0sZFk",
-    "title": "Jayden Daniels lasers it to Treylon Burks!! Commanders get on the board! \ud83c\udfc8",
-    "player": 23119
-   },
-   "found_by": "game search"
-  },
-  {
-   "game": "2026_15_ATL_WAS",
-   "play": "36153503",
-   "name": "Kyle Pitts",
-   "yards": 7,
-   "match": {
-    "id": "PtXkmka1cJM",
-    "title": "Kyle Pitts right on cue! Gets the TD!!",
-    "player": 22508
-   },
-   "found_by": "game search"
-  },
-  {
-   "game": "2026_15_ATL_WAS",
-   "play": "36153504",
-   "name": "Sonny Styles",
-   "yards": 57,
-   "match": {
-    "id": "Fol6bHt277Y",
-    "title": "SONNY SCORES WITH STYLE!!",
-    "player": 26785
-   },
-   "found_by": "game search"
-  },
-  {
-   "game": "2026_15_ATL_WAS",
-   "play": "36153505",
-   "name": "Jahan Dotson",
-   "yards": 15,
-   "match": {
-    "id": "-v0cY-2MApw",
-    "title": "Dotson wide open in the endzone!!",
-    "player": 23155
-   },
-   "found_by": "game search"
-  },
-  {
-   "game": "2026_15_ATL_WAS",
-   "play": "36153506",
-   "name": "Antonio Williams",
-   "yards": 21,
-   "match": null,
-   "found_by": null
-  },
-  {
-   "game": "2026_15_ATL_WAS",
-   "play": "36153507",
-   "name": "Zachariah Branch",
-   "yards": 29,
-   "match": null,
-   "found_by": null
+   "note": "not searched: YouTube allowance used up"
   }
  ],
  "pools": {
@@ -316,9 +172,7 @@
   },
   "2026_15_SEA_PHI": {
    "game_search": "Seahawks Eagles touchdown",
-   "player_searches": [
-    "Joe Milton III"
-   ],
+   "player_searches": [],
    "titles": [
     "And that&#39;s a Touchdown for Seattle! JSN is just too smooth with it \ud83d\ude2e\u200d\ud83d\udca8",
     "Best Plays From Sunday! | 2026 NFL Season Week 15",
@@ -334,8 +188,6 @@
     "Sam Darnold Every Throw &amp; Run | Week 15",
     "Seahawks drive downfield and take the lead. Kupp with the TD!!",
     "Seattle Seahawks vs Philadelphia Eagles Game Highlights | 2026 NFL Season Week 15",
-    "Spencer Rattler Highlights vs. Tampa Bay Buccaneers | 2026 Regular Season Regular Season Week 15",
-    "coach was jumping for joy \ud83d\ude01",
     "he said &quot;I&#39;ll take it myself&quot; \ud83d\ude24",
     "he said this is mine now",
     "just throw it up to Tee Higgins, he\u2019ll handle the rest\ud83d\udd25",
@@ -344,60 +196,6 @@
     "ran that perfectly \ud83d\udc4c",
     "took the INT all the way for 6\ufe0f\u20e3",
     "\ud83d\udde3\ufe0f COOOOOOP"
-   ]
-  },
-  "2026_15_CHI_BUF": {
-   "game_search": "Bears Bills touchdown",
-   "player_searches": [
-    "Khalil Shakir",
-    "D'Andre Swift"
-   ],
-   "titles": [
-    "Bears waste no time getting that TD back",
-    "Best Plays From Sunday! | 2026 NFL Season Week 15",
-    "Chicago Bears vs Buffalo Bills Game Highlights | 2026 NFL Season Week 15",
-    "Clutch pass from Caleb! TD by Burden!",
-    "Denver Broncos vs Las Vegas Raiders Game Highlights | 2026 NFL Season Week 15",
-    "Detroit Lions vs Minnesota Vikings Game Highlights | 2026 NFL Season Week 15",
-    "He\u2019s got wheels \ud83c\udfce\ufe0f",
-    "Josh Allen Every Throw &amp; Run | Week 15",
-    "Josh Allen connects with DJ Moore for an amazing catch and TD!!",
-    "Lawrence OUT vs. Texans + Game Picks | The NFL Report",
-    "Mahomes vs. Burrow! Kansas City Chiefs vs. Cincinnati Bengals FULL GAME | NFL 2026 Season Week 14",
-    "Miami Dolphins vs Green Bay Packers Game Highlights | 2026 NFL Season Week 15",
-    "Monangai makes it look easy! Bears get on the Board!!",
-    "Now that&#39;s teamwork! TD by Khalil Shakir",
-    "There goes Big Chungus \ud83d\ude24",
-    "What a drive!! Josh Allen getting feisty \ud83d\udcaa",
-    "When in doubt, let Caleb take it to the house!",
-    "celly was tough \ud83d\udd25",
-    "great hustle from Abdul Carter \ud83d\udc4f",
-    "his first int as a giant \ud83d\ude4c",
-    "that\u2019s how you make something out of nothing \ud83e\ude84"
-   ]
-  },
-  "2026_15_ATL_WAS": {
-   "game_search": "Falcons Commanders touchdown",
-   "player_searches": [
-    "Antonio Williams",
-    "Zachariah Branch"
-   ],
-   "titles": [
-    "ANDY DALTON TALK TO ME NICEEEEEE! Falcons vs Commanders Week 15 CRAZY Ending",
-    "Andy Dalton Highlights vs. Washington Commanders | 2026 Regular Season Regular Season Week 15",
-    "Atlanta Falcons vs Washington Commanders Game Highlights | 2026 NFL Season Week 15",
-    "Best Plays From Sunday! | 2026 NFL Season Week 15",
-    "Bryce Young&#39;s best plays from 4-TD game | Week 15",
-    "Cleveland Browns vs. New York Giants Game Highlights | 2026 NFL Season Week 15",
-    "Dotson wide open in the endzone!!",
-    "Every Single Game Recap from Sunday Afternoon | 2026 NFL Season Week 15",
-    "First time the Falcons took the lead and it decides the game!!",
-    "Jayden Daniels lasers it to Treylon Burks!! Commanders get on the board! \ud83c\udfc8",
-    "Kyle Pitts right on cue! Gets the TD!!",
-    "Miami Dolphins vs Green Bay Packers Game Highlights | 2026 NFL Season Week 15",
-    "SONNY SCORES WITH STYLE!!",
-    "a dime to the rookie \ud83c\udfaf",
-    "teamwork makes the dream work \ud83e\udd1d"
    ]
   }
  }
