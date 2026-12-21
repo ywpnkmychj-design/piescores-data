@@ -2321,7 +2321,36 @@
 },
 "2026_15_NO_TB": {
 "last": "2026-12-21T08:35:11Z",
-"plays": {},
+"plays": {
+"36153302": {
+"id": "nvogkqrPqIk",
+"player": 24194,
+"title": "Buccs drive downfield and Tucker finishes the job with a rushing TD!!"
+},
+"36153306": {
+"id": "HlPxqhSbT3g",
+"player": 24194,
+"title": "Tucker gets his 2nd rushing TD of the day!!"
+},
+"36153307": {
+"id": "JoN7XkEGYd8",
+"player": 24971,
+"title": "Estime finds daylight and runs towards it for another 6!! \u2600\ufe0f\ud83c\udfc3\u200d\u2642\ufe0f"
+},
+"36153308": {
+"id": "g-fb6a8atUU",
+"player": 22565,
+"title": "Rattler goes deep and finds Olave!!"
+},
+"36153309": false,
+"36153312": {
+"id": "JoN7XkEGYd8",
+"player": 24971,
+"title": "Estime finds daylight and runs towards it for another 6!! \u2600\ufe0f\ud83c\udfc3\u200d\u2642\ufe0f"
+}
+},
+"plays_last": "2026-12-21T22:51:37Z",
+"plays_tries": 1,
 "tries": 1,
 "video": {
 "embeddable": true,
