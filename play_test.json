@@ -1,0 +1,13 @@
+{
+ "test": "2026_15_4",
+ "games": [
+  "2026_15_SF_LAC",
+  "2026_15_SEA_PHI",
+  "2026_15_CHI_BUF",
+  "2026_15_ATL_WAS"
+ ],
+ "touchdowns": 0,
+ "with_clip": 0,
+ "units_used": 4500,
+ "plays": []
+}

@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-21T05:03:02Z",
+"updated": "2026-12-21T05:08:14Z",
 "games": [
 {
 "game_id": "2026_01_ARI_LAC",
@@ -1609,7 +1609,7 @@
 "home": "PHI",
 "score_id": 361126,
 "file": "games/2026/2026_11_PIT_PHI.json.gz",
-"sha": "6295a61c976f"
+"sha": "6032217e56c7"
 },
 {
 "game_id": "2026_11_TB_DET",
@@ -1619,7 +1619,7 @@
 "home": "DET",
 "score_id": 361111,
 "file": "games/2026/2026_11_TB_DET.json.gz",
-"sha": "5d2928e32e67"
+"sha": "e65063bb3a76"
 },
 {
 "game_id": "2026_11_TEN_DAL",
