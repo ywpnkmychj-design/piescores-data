@@ -45,12 +45,15 @@ jobs:
         continue-on-error: true
       - run: python advanced.py   # air yards, deep / red zone / end zone targets, red zone & goal line carries (first run also fills 2016+)
         continue-on-error: true
+      - run: python timeline.py   # Splits: which games each player played, team by team (first run also fills 2016+)
+        continue-on-error: true
       - name: Save new games
         run: |
           git config user.name "piescores-bot"
           git config user.email "piescores-bot@users.noreply.github.com"
           git add manifest.json games
           if [ -d advanced ]; then git add advanced; fi
+          if [ -d timeline ]; then git add timeline; fi
           for f in highlights.json players.json.gz players_meta.json play_test.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           git diff --cached --quiet || git commit -m "Add finished games $(date -u +%Y-%m-%d)"
           git push
