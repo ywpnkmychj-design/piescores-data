@@ -140,7 +140,11 @@ class Finder:
                     results[name] = (q, self._search(q, gameday, gameday + datetime.timedelta(days=4), 10))
                 q, found = results[name]
                 if found is None:
-                    break
+                    if testing:
+                        self.test_log.append({'game': game_id, 'play': pid, 'name': name, 'yards': sp.get('length'),
+                                              'query': q, 'match': None, 'candidates': None,
+                                              'note': 'not searched: YouTube allowance used up'})
+                    continue
                 taken = {v['id'] for k, v in plays.items() if v and k != pid}
                 hit = next((v for v in found if v['id'] not in taken and self._play_match(v['title'], name, sp.get('length'))), None)
                 plays[pid] = hit or False   # False = searched, no clip
@@ -177,5 +181,6 @@ class Finder:
         if PLAY_TEST:
             found = sum(1 for t in self.test_log if t['match'])
             json.dump({'test': PLAY_TEST, 'games': self.test_games, 'touchdowns': len(self.test_log), 'with_clip': found,
-                       'units_used': self.spent, 'plays': self.test_log}, open(TEST_PATH, 'w'), indent=1)
+                       'units_used': self.spent,
+                       'errors': [x for x in self.log if x.startswith('YouTube error')], 'plays': self.test_log}, open(TEST_PATH, 'w'), indent=1)
         print(f'highlights: {self.spent} YouTube units used' + (''.join('\n  ' + x for x in self.log) if self.log else ''))
