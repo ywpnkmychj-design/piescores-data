@@ -2360,7 +2360,24 @@
 },
 "2026_15_NYJ_ARI": {
 "last": "2026-12-21T08:35:12Z",
-"plays": {},
+"plays": {
+"36150101": {
+"id": "nS9mWsK1b8E",
+"player": 25963,
+"title": "Geno Smith drops a dime to Mason Taylor!! Jets are first to get on the board!"
+},
+"36150103": {
+"id": "TPPy_KrwjMk",
+"player": 26755,
+"title": "More open than a 24 hr Walmart! Kenyon Sadiq gets the TD!"
+},
+"36150106": false,
+"36150107": false,
+"36150108": false,
+"36150109": false
+},
+"plays_last": "2026-12-21T23:46:08Z",
+"plays_tries": 1,
 "tries": 1,
 "video": {
 "embeddable": true,

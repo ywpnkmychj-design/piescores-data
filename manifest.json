@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-21T22:51:40Z",
+"updated": "2026-12-21T23:46:10Z",
 "games": [
 {
 "game_id": "2026_01_ARI_LAC",
@@ -2199,7 +2199,7 @@
 "home": "TB",
 "score_id": 361533,
 "file": "games/2026/2026_15_NO_TB.json.gz",
-"sha": "d40c814ecea8"
+"sha": "725ce2cfbcc9"
 },
 {
 "game_id": "2026_15_NYJ_ARI",
@@ -2209,7 +2209,7 @@
 "home": "ARI",
 "score_id": 361501,
 "file": "games/2026/2026_15_NYJ_ARI.json.gz",
-"sha": "ef7b8bcf51ad"
+"sha": "91d9da0e646f"
 },
 {
 "game_id": "2026_15_SEA_PHI",
