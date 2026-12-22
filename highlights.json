@@ -2222,8 +2222,8 @@
 "36152305": false,
 "36152306": false
 },
-"plays_last": "2026-12-21T19:20:07Z",
-"plays_tries": 1,
+"plays_last": "2026-12-22T14:11:33Z",
+"plays_tries": 2,
 "tries": 1,
 "video": {
 "embeddable": true,
@@ -2233,7 +2233,17 @@
 },
 "2026_15_DAL_LA": {
 "last": "2026-12-21T08:35:12Z",
-"plays": {},
+"plays": {
+"36153201": false,
+"36153202": false,
+"36153203": false,
+"36153205": false,
+"36153206": false,
+"36153207": false,
+"36153208": false
+},
+"plays_last": "2026-12-22T14:11:40Z",
+"plays_tries": 1,
 "tries": 1,
 "video": {
 "embeddable": true,
@@ -2243,7 +2253,25 @@
 },
 "2026_15_DEN_LV": {
 "last": "2026-12-21T08:35:13Z",
-"plays": {},
+"plays": {
+"36152503": false,
+"36152504": {
+"id": "Z0tssYxO3YA",
+"player": 24177,
+"title": "Tre Tucker back of the endzone for the TD"
+},
+"36152506": false,
+"36152507": false,
+"36152508": false,
+"36152509": {
+"id": "Dvrt7fRScr8",
+"player": 26740,
+"title": "MENDOZA ALL THE WAY TO THE HOUSE"
+},
+"36152511": false
+},
+"plays_last": "2026-12-22T14:11:41Z",
+"plays_tries": 1,
 "tries": 1,
 "video": {
 "embeddable": true,
@@ -2253,7 +2281,20 @@
 },
 "2026_15_DET_MIN": {
 "last": "2026-12-21T08:35:14Z",
-"plays": {},
+"plays": {
+"36152002": {
+"id": "YhBWl5YE_wM",
+"player": 23162,
+"title": "Flea-Flicker TD to a wide-open Addison!"
+},
+"36152003": false,
+"36152005": false,
+"36152006": false,
+"36152007": false,
+"36152009": false
+},
+"plays_last": "2026-12-22T14:11:42Z",
+"plays_tries": 1,
 "tries": 1,
 "video": {
 "embeddable": true,
@@ -2273,8 +2314,8 @@
 "title": "Seth McGowan shoots out like a cannon on TD run!"
 }
 },
-"plays_last": "2026-12-21T19:20:08Z",
-"plays_tries": 1,
+"plays_last": "2026-12-22T14:11:34Z",
+"plays_tries": 2,
 "tries": 1,
 "video": {
 "embeddable": true,
@@ -2288,8 +2329,8 @@
 "36151303": false,
 "36151306": false
 },
-"plays_last": "2026-12-21T20:53:39Z",
-"plays_tries": 1,
+"plays_last": "2026-12-22T14:11:36Z",
+"plays_tries": 2,
 "tries": 1,
 "video": {
 "embeddable": true,
@@ -2310,8 +2351,8 @@
 "36151204": false,
 "36151205": false
 },
-"plays_last": "2026-12-21T21:51:36Z",
-"plays_tries": 1,
+"plays_last": "2026-12-22T14:11:37Z",
+"plays_tries": 2,
 "tries": 1,
 "video": {
 "embeddable": true,
@@ -2320,7 +2361,38 @@
 }
 },
 "2026_15_NE_KC": {
-"plays": {}
+"last": "2026-12-22T14:11:44Z",
+"plays": {
+"36151601": {
+"id": "h8LGWqFpbXE",
+"player": 26863,
+"title": "First TD of the night belongs to Raridon! \ud83d\udcaa"
+},
+"36151602": {
+"id": "YSZTdoFCBuI",
+"player": 23214,
+"title": "Kenneth Walker finishes what the defense started! That&#39;s 6!!"
+},
+"36151604": {
+"id": "YSZTdoFCBuI",
+"player": 23214,
+"title": "Kenneth Walker finishes what the defense started! That&#39;s 6!!"
+},
+"36151609": {
+"id": "dJElDULQC_w",
+"player": 17975,
+"title": "HUNTER HENRY GIVES THE PATRIOTS THE LEAD WITH 8 SECONDS LEFT \ud83d\udc40"
+}
+},
+"plays_last": "2026-12-22T14:11:44Z",
+"plays_tries": 1,
+"tries": 1,
+"video": {
+"at": "2026-12-22T04:38:57Z",
+"embeddable": true,
+"id": "twapPFezhe0",
+"title": "New England Patriots vs Kansas City Chiefs Game Highlights | 2026 NFL Season Week 15"
+}
 },
 "2026_15_NO_TB": {
 "last": "2026-12-21T08:35:11Z",
@@ -2352,8 +2424,8 @@
 "title": "Estime finds daylight and runs towards it for another 6!! \u2600\ufe0f\ud83c\udfc3\u200d\u2642\ufe0f"
 }
 },
-"plays_last": "2026-12-21T22:51:37Z",
-"plays_tries": 1,
+"plays_last": "2026-12-22T14:11:38Z",
+"plays_tries": 2,
 "tries": 1,
 "video": {
 "embeddable": true,
@@ -2379,8 +2451,8 @@
 "36150108": false,
 "36150109": false
 },
-"plays_last": "2026-12-21T23:46:08Z",
-"plays_tries": 1,
+"plays_last": "2026-12-22T14:11:39Z",
+"plays_tries": 2,
 "tries": 1,
 "video": {
 "embeddable": true,

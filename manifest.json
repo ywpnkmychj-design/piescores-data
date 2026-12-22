@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-22T06:04:52Z",
+"updated": "2026-12-22T14:11:44Z",
 "games": [
 {
 "game_id": "2026_01_ARI_LAC",
@@ -2149,7 +2149,7 @@
 "home": "LV",
 "score_id": 361525,
 "file": "games/2026/2026_15_DEN_LV.json.gz",
-"sha": "3fb9d0a69089"
+"sha": "37a11272c43d"
 },
 {
 "game_id": "2026_15_DET_MIN",
@@ -2159,7 +2159,7 @@
 "home": "MIN",
 "score_id": 361520,
 "file": "games/2026/2026_15_DET_MIN.json.gz",
-"sha": "70e500f5a001"
+"sha": "33f1f2a8e02e"
 },
 {
 "game_id": "2026_15_IND_TEN",
@@ -2199,7 +2199,7 @@
 "home": "KC",
 "score_id": 361516,
 "file": "games/2026/2026_15_NE_KC.json.gz",
-"sha": "9d9823d6c8ef"
+"sha": "0dad96c30cb3"
 },
 {
 "game_id": "2026_15_NO_TB",
