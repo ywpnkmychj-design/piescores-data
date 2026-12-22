@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-21T23:46:10Z",
+"updated": "2026-12-22T01:28:32Z",
 "games": [
 {
 "game_id": "2026_01_ARI_LAC",
@@ -2209,7 +2209,7 @@
 "home": "ARI",
 "score_id": 361501,
 "file": "games/2026/2026_15_NYJ_ARI.json.gz",
-"sha": "91d9da0e646f"
+"sha": "a978d09df7fb"
 },
 {
 "game_id": "2026_15_SEA_PHI",
