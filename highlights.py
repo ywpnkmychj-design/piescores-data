@@ -41,7 +41,8 @@ FALLBACK = 2   # per-player searches allowed per game for touchdowns the game se
 CLIP_SKIP = ('game highlights', 'highlights |', 'highlights vs', 'every throw', 'best plays', 'full game', 'the nfl report',
         'crazy ending', 'game picks', 'every catch', 'every run', 'top plays', 'mic\'d up', 'condensed')
 CLIP_SCORE = ('touchdown', ' td', 'td!', 'td ', 'for 6', 'for six', 'another 6', 'scores', 'scoop and score', 'end zone',
-         'endzone', 'to the house', 'house call', 'on the board', 'paydirt', 'pay dirt', 'pick-six', 'pick six', 'take the lead')
+         'endzone', 'to the house', 'house call', 'on the board', 'paydirt', 'pay dirt', 'pick-six', 'pick six', 'take the lead',
+         'pylon', 'dives in', 'dives for', 'punches it in', 'plunges in', 'walks in', 'waltzes in', 'strolls in', 'sneaks in', 'qb sneak')
 CLIP_PASS = (' to ', ' finds ', ' connects with ', ' hits ', ' lasers it to ', ' launches it and ', ' from ')
 CLIP_SUFFIX = ('jr.', 'sr.', 'ii', 'iii', 'iv', 'v')
 
@@ -50,6 +51,9 @@ def _name_parts(name):
     first, last = w[0].lower(), w[-1].lower()
     pieces = re.split(r'[- ]', ' '.join(w))
     init = ''.join(p[0] for p in pieces if p).lower() if len(pieces) >= 3 else ''
+    allw = [x for x in re.split(r'[- ]', name.replace('.', ' ')) if x]
+    if not init and len(allw) >= 3:   # Marvin Harrison Jr. -> MHJ
+        init = ''.join(x[0] for x in allw).lower()
     return first, last, init
 
 def _find(t, word):
@@ -65,7 +69,7 @@ def clip_score(title, name, yards, others):
     if full in t: s, pos = 4, t.find(full)
     elif _find(t, last) >= 0: s, pos = 3, _find(t, last)
     elif init and _find(t, init) >= 0: s, pos = 3, _find(t, init)
-    elif _find(t, first) >= 0 and len(first) > 3: s, pos = 1, _find(t, first)
+    elif _find(t, first) >= 0 and len(first) >= 3: s, pos = 1, _find(t, first)   # first name alone (Dak, Puka) needs a scoring word
     else: return 0
     nums = [int(x) for x in re.findall(r'(\d+)[- ]?(?:yard|yd)', t)]
     if nums:
