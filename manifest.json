@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-23T14:09:19Z",
+"updated": "2026-12-23T19:01:24Z",
 "games": [
 {
 "game_id": "2026_01_ARI_LAC",
@@ -2149,7 +2149,7 @@
 "home": "LV",
 "score_id": 361525,
 "file": "games/2026/2026_15_DEN_LV.json.gz",
-"sha": "23aae22bdaa6"
+"sha": "6042147f2ef4"
 },
 {
 "game_id": "2026_15_DET_MIN",
