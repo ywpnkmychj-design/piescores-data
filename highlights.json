@@ -2242,8 +2242,8 @@
 "36153207": false,
 "36153208": false
 },
-"plays_last": "2026-12-23T01:29:49Z",
-"plays_tries": 2,
+"plays_last": "2026-12-23T14:09:15Z",
+"plays_tries": 3,
 "tries": 1,
 "video": {
 "embeddable": true,
@@ -2261,7 +2261,11 @@
 "title": "Tre Tucker back of the endzone for the TD"
 },
 "36152506": false,
-"36152507": false,
+"36152507": {
+"id": "_H1kYNuPBF8",
+"player": 25868,
+"title": "Ashton Jeanty &amp; the Raiders offense came to play today \ud83d\udc40"
+},
 "36152508": false,
 "36152509": {
 "id": "Dvrt7fRScr8",
@@ -2270,8 +2274,8 @@
 },
 "36152511": false
 },
-"plays_last": "2026-12-23T01:29:51Z",
-"plays_tries": 2,
+"plays_last": "2026-12-23T14:09:17Z",
+"plays_tries": 3,
 "tries": 1,
 "video": {
 "embeddable": true,
@@ -2293,8 +2297,8 @@
 "36152007": false,
 "36152009": false
 },
-"plays_last": "2026-12-23T01:29:52Z",
-"plays_tries": 2,
+"plays_last": "2026-12-23T14:09:18Z",
+"plays_tries": 3,
 "tries": 1,
 "video": {
 "embeddable": true,
