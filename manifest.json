@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-23T19:01:24Z",
+"updated": "2026-12-25T06:12:18Z",
 "games": [
 {
 "game_id": "2026_01_ARI_LAC",
@@ -2240,6 +2240,16 @@
 "score_id": 361529,
 "file": "games/2026/2026_15_SF_LAC.json.gz",
 "sha": "ad16335e3142"
+},
+{
+"game_id": "2026_16_HOU_PHI",
+"season": "2026REG",
+"week": 16,
+"away": "HOU",
+"home": "PHI",
+"score_id": 361626,
+"file": "games/2026/2026_16_HOU_PHI.json.gz",
+"sha": "f4b9d7b15c38"
 }
 ]
 }
