@@ -355,6 +355,56 @@ def main():
         rows.sort(key=lambda r: (POS.index(r['pos']), -r['proj']))
         return rows, (round(ap, 1) if ap else None)
 
+    NICK = {'ARI': 'Cardinals', 'ATL': 'Falcons', 'BAL': 'Ravens', 'BUF': 'Bills', 'CAR': 'Panthers', 'CHI': 'Bears', 'CIN': 'Bengals',
+            'CLE': 'Browns', 'DAL': 'Cowboys', 'DEN': 'Broncos', 'DET': 'Lions', 'GB': 'Packers', 'HOU': 'Texans', 'IND': 'Colts',
+            'JAX': 'Jaguars', 'KC': 'Chiefs', 'LV': 'Raiders', 'LAC': 'Chargers', 'LA': 'Rams', 'MIA': 'Dolphins', 'MIN': 'Vikings',
+            'NE': 'Patriots', 'NO': 'Saints', 'NYG': 'Giants', 'NYJ': 'Jets', 'PHI': 'Eagles', 'PIT': 'Steelers', 'SF': '49ers',
+            'SEA': 'Seahawks', 'TB': 'Buccaneers', 'TEN': 'Titans', 'WAS': 'Commanders'}
+
+    def team_trends(team, active):
+        """Big changes in how a team splits the work: each player's share over the team's last 4 games vs. its games before.
+        RBs: share of the RB group's carries + targets. WRs/TEs: share of the team's targets."""
+        if not len(hist):
+            return []
+        ts = sorted(TG[(TG.team == team) & (TG.t < W_T)].t.unique())
+        if len(ts) < 7:
+            return []
+        last, early = set(ts[-4:]), set(ts[:-4])
+        h = hist[hist.team == team]
+        out = []
+        nick = NICK.get(team, team)
+        def shares(rows, num, den):
+            d = den(rows)
+            return (num(rows) / d) if d > 0 else None
+        for pid in active:
+            if pid not in poss.index:
+                continue
+            pos = poss[pid]
+            mine = h[h.player_id == pid]
+            if pos == 'RB':
+                grp = h[h.position == 'RB']
+                f = lambda rows, sub: float((sub.car + sub.tgt).sum())
+                a = shares(None, lambda _: float((mine[mine.t.isin(last)].car + mine[mine.t.isin(last)].tgt).sum()), lambda _: float((grp[grp.t.isin(last)].car + grp[grp.t.isin(last)].tgt).sum()))
+                b = shares(None, lambda _: float((mine[mine.t.isin(early)].car + mine[mine.t.isin(early)].tgt).sum()), lambda _: float((grp[grp.t.isin(early)].car + grp[grp.t.isin(early)].tgt).sum()))
+                what, thr, floor = 'of the ' + nick + '\u2019 RB carries and targets', 0.15, 0.25
+            elif pos in ('WR', 'TE'):
+                a = shares(None, lambda _: float(mine[mine.t.isin(last)].tgt.sum()), lambda _: float(h[h.t.isin(last)].tgt.sum()))
+                b = shares(None, lambda _: float(mine[mine.t.isin(early)].tgt.sum()), lambda _: float(h[h.t.isin(early)].tgt.sum()))
+                what, thr, floor = 'of the ' + nick + '\u2019 targets', 0.08, 0.12
+            else:
+                continue
+            if a is None or b is None:
+                continue
+            if abs(a - b) >= thr and max(a, b) >= floor:
+                name = names.get(pid, pid)
+                up = a > b
+                played_early = len(mine[mine.t.isin(early)]) > 0
+                txt = ('%s has had %d%% %s over the last 4 games, %s from %d%% before that.' % (name, round(a * 100), what, 'up' if up else 'down', round(b * 100))
+                       if played_early else '%s has had %d%% %s over the last 4 games, after not playing for them earlier this season.' % (name, round(a * 100), what))
+                out.append({'id': pid, 'name': name, 'pos': pos, 'last4': round(a * 100), 'before': round(b * 100), 'up': up, 't': txt})
+        out.sort(key=lambda r: -abs(r['last4'] - r['before']))
+        return out[:4]
+
     games = []
     for g in wk_games.sort_values(['gameday', 'gametime']).itertuples():
         gid = g.game_id
@@ -387,6 +437,7 @@ def main():
             flags.append({'k': 'fav', 'team': fav, 't': f'{fav} favored by {abs(spread):g}: big favorites have tended to beat their Vegas points slightly.'})
         hp, hap = team_players(g.home_team, imp_h)
         apl, aap = team_players(g.away_team, imp_a)
+        trends = {g.away_team: team_trends(g.away_team, [r['id'] for r in apl]), g.home_team: team_trends(g.home_team, [r['id'] for r in hp])}
         games.append({
             'id': gid, 'kickoff': g.ko.isoformat() if g.ko is not None else None,
             'weekday': g.weekday, 'away': g.away_team, 'home': g.home_team,
@@ -397,6 +448,7 @@ def main():
                 g.home_team: {'implied': imp_h, 'usual': hap, 'players': hp},
             },
             'defense': {g.away_team: defense.get(g.away_team, {}), g.home_team: defense.get(g.home_team, {})},
+            'trends': trends,
         })
 
     data = {
