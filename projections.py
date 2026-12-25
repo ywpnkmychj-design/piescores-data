@@ -37,6 +37,9 @@ K_PRIOR = 2.0       # last season's average counts as this many games
 ALPHA = 0.6         # strength of the Vegas adjustment
 TEAM_DECAY = 0.9    # recency weight for the team's usual points
 MIN_PROJ = 0.5      # players below this are left out of the pie
+# stats projected alongside fantasy points (for the page's stat menu): key -> nflverse column
+STATS = {'py': 'passing_yards', 'ry': 'rushing_yards', 'cy': 'receiving_yards', 'rec': 'receptions', 'tgt': 'targets',
+         'car': 'carries', 'ptd': 'passing_tds', 'rtd': 'rushing_tds', 'ctd': 'receiving_tds'}
 
 
 # home stadiums (for the weather forecast); neutral-site games get no forecast
@@ -170,11 +173,14 @@ def main():
     hist = s[s.t < W_T] if len(s) else s
 
     prior_avg = pd.Series(dtype=float)
+    prior_stats = {k: pd.Series(dtype=float) for k in STATS}
     if prev_csv:
         pv = read_stats(prev_csv)
         pv = pv[pv.season_type == 'REG']
         a = pv.groupby('player_id').fp.agg(['mean', 'size'])
         prior_avg = a[a['size'] >= 4]['mean']
+        keep = a[a['size'] >= 4].index
+        prior_stats = {k: pv[pv.player_id.isin(keep)].groupby('player_id')[col].mean() for k, col in STATS.items()}
 
     # rosters and injuries
     roster = pd.DataFrame()
@@ -213,6 +219,12 @@ def main():
         rfp = (hist.fp * wt).groupby(hist.player_id).sum() / ws
         rt = (hist.tgt * wt).groupby(hist.player_id).sum() / ws
         rc = (hist.car * wt).groupby(hist.player_id).sum() / ws
+        # yards and touches per game, for the stat menu (same blend as fantasy points: half recent-weighted)
+        SB = {}
+        for k, col in STATS.items():
+            plain = hist.groupby('player_id')[col].mean()
+            recent = (hist[col] * wt).groupby(hist.player_id).sum() / ws
+            SB[k] = W_RECENT * recent + (1 - W_RECENT) * plain
         last_team = hist.sort_values('t').groupby('player_id').team.last()
         names = hist.groupby('player_id').player_display_name.last()
         poss = hist.groupby('player_id').position.last()
@@ -223,6 +235,7 @@ def main():
         last_t = hist.groupby('player_id').t.max()
     else:
         avg = n = rfp = rt = rc = last_team = names = poss = last_att = last_t = pd.Series(dtype=float)
+        SB = {k: pd.Series(dtype=float) for k in STATS}
         comp = pd.DataFrame()
 
     # team scoring so far (for the Vegas comparison)
@@ -313,8 +326,21 @@ def main():
                 if tot_ > 1:
                     run = float(min(1, max(0, rush / tot_)))
                     recs_share = float(min(1, max(0, c.receptions / tot_)))
+            st = {}
+            for k in STATS:
+                cur_v = float(SB[k].get(pid, np.nan)) if (nn and pid in SB[k].index) else np.nan
+                pr_v = float(prior_stats[k].get(pid, np.nan)) if pid in prior_stats[k].index else np.nan
+                if not np.isnan(cur_v) and not np.isnan(pr_v):
+                    v = (K_PRIOR * pr_v + nn * cur_v) / (K_PRIOR + nn)
+                elif not np.isnan(cur_v):
+                    v = cur_v
+                elif not np.isnan(pr_v):
+                    v = pr_v
+                else:
+                    v = 0.0
+                st[k] = round(max(0.0, v * mult), 2 if k.endswith('td') else 1)
             rows.append(dict(id=pid, name=name, pos=pos, proj=round(proj, 2), run=round(run, 3),
-                             rec=round(proj * recs_share, 2), gp=nn, avg=round(float(avg.get(pid, 0)) if nn else 0, 2),
+                             rec=round(proj * recs_share, 2), st=st, gp=nn, avg=round(float(avg.get(pid, 0)) if nn else 0, 2),
                              t=int(last_t.get(pid, 0)) if nn else 0, att=float(last_att.get(pid, 0)) if nn else 0))
         # one starting QB: the one who threw most recently (and threw a real number of passes)
         qbs = [r for r in rows if r['pos'] == 'QB']
