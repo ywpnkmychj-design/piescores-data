@@ -37,6 +37,8 @@ K_PRIOR = 2.0       # last season's average counts as this many games
 ALPHA = 0.6         # strength of the Vegas adjustment
 TEAM_DECAY = 0.9    # recency weight for the team's usual points
 MIN_PROJ = 0.5      # players below this are left out of the pie
+QB_FILL_IN = 13.5   # PPR points for a starting QB with no games to go on (a typical fill-in starter)
+QB_FILL_IN_STATS = {'py': 205, 'ry': 12, 'cy': 0, 'rec': 0, 'tgt': 0, 'car': 3, 'ptd': 1.2, 'rtd': 0.1, 'ctd': 0}
 # stats projected alongside fantasy points (for the page's stat menu): key -> nflverse column
 STATS = {'py': 'passing_yards', 'ry': 'rushing_yards', 'cy': 'receiving_yards', 'rec': 'receptions', 'tgt': 'targets',
          'car': 'carries', 'ptd': 'passing_tds', 'rtd': 'rushing_tds', 'ctd': 'receiving_tds'}
@@ -85,6 +87,47 @@ def weather(g):
     w['text'] = ', '.join(bits) + (' (retractable roof)' if roof in ('open', 'retractable') else '')
     w['retractable'] = roof in ('open', 'retractable')
     return w
+
+
+SLEEPER_TEAM = {'LAR': 'LA', 'JAC': 'JAX', 'WSH': 'WAS', 'OAK': 'LV', 'SD': 'LAC'}
+OUT_STATUS = {'Out', 'Doubtful', 'IR', 'PUP', 'Sus', 'NFI', 'COV', 'DNR'}
+
+
+def norm_name(n):
+    n = str(n or '').lower().replace('.', '').replace("'", '').replace('-', ' ')
+    parts = [w for w in n.split() if w not in ('jr', 'sr', 'ii', 'iii', 'iv', 'v')]
+    return ' '.join(parts)
+
+
+def sleeper_status():
+    """Injury status and depth chart for every NFL player from Sleeper's free public API.
+    Sleeper asks apps to download the full list at most once a day, so a small copy is kept in projections/."""
+    path = os.path.join(OUT, 'sleeper_players.json')
+    fresh = os.path.exists(path) and (datetime.datetime.now().timestamp() - os.path.getmtime(path) < 20 * 3600)
+    data = None
+    if os.path.exists(path):
+        try:
+            data = json.load(open(path))
+            fresh = fresh and (datetime.datetime.now(datetime.timezone.utc).timestamp() - data.get('t', 0) < 20 * 3600)
+        except Exception:
+            data, fresh = None, False
+    if not fresh:
+        try:
+            print('downloading Sleeper player status', flush=True)
+            with urllib.request.urlopen('https://api.sleeper.app/v1/players/nfl', timeout=60) as r:
+                allp = json.load(r)
+            keep = []
+            for p in allp.values():
+                if p.get('position') not in POS or not p.get('team'):
+                    continue
+                keep.append({'n': p.get('full_name') or ((p.get('first_name') or '') + ' ' + (p.get('last_name') or '')).strip(),
+                             'tm': SLEEPER_TEAM.get(p['team'], p['team']), 'pos': p['position'], 'inj': p.get('injury_status'),
+                             'dc': p.get('depth_chart_order'), 'g': p.get('gsis_id')})
+            data = {'t': datetime.datetime.now(datetime.timezone.utc).timestamp(), 'players': keep}
+            json.dump(data, open(path, 'w'), separators=(',', ':'))
+        except Exception as e:
+            print('  Sleeper status not available:', e)
+    return (data or {}).get('players', [])
 
 
 def fetch(name, url):
@@ -200,6 +243,17 @@ def main():
     inactive = set()
     if len(roster) and 'status' in roster.columns:
         inactive = set(roster[~roster.status.isin(['ACT'])].gsis_id.dropna())
+
+    # Sleeper: injury status (Out / Doubtful / IR ...) and each team's depth chart, kept fresh daily
+    SL = sleeper_status()
+    sl_by_g = {p['g']: p for p in SL if p.get('g')}
+    sl_by_n = {(norm_name(p['n']), p['tm']): p for p in SL}
+
+    def sl_find(pid, name, team):
+        p = sl_by_g.get(pid)
+        if p is None and name:
+            p = sl_by_n.get((norm_name(name), team))
+        return p
 
     # usage value: PPR points per target / carry, by position (this season)
     coef = {}
@@ -342,7 +396,23 @@ def main():
             rows.append(dict(id=pid, name=name, pos=pos, proj=round(proj, 2), run=round(run, 3),
                              rec=round(proj * recs_share, 2), st=st, gp=nn, avg=round(float(avg.get(pid, 0)) if nn else 0, 2),
                              t=int(last_t.get(pid, 0)) if nn else 0, att=float(last_att.get(pid, 0)) if nn else 0))
-        # one starting QB: the one who threw most recently (and threw a real number of passes)
+        # Sleeper says Out / Doubtful / on IR: leave him out
+        note = None
+        rows = [r for r in rows if not ((sl_find(r['id'], r['name'], team) or {}).get('inj') in OUT_STATUS)]
+        # the starting QB: Sleeper's depth chart first (QB1 who isn't out), else the one who threw most recently
+        qb1 = next((p for p in SL if p['tm'] == team and p['pos'] == 'QB' and p.get('dc') == 1 and p.get('inj') not in OUT_STATUS), None)
+        if qb1:
+            mine = [r for r in rows if r['pos'] == 'QB' and (r['id'] == qb1.get('g') or norm_name(r['name']) == norm_name(qb1['n']))]
+            if mine:
+                rows = [r for r in rows if r['pos'] != 'QB' or r is mine[0]]
+            else:
+                # a starter with no games this season (and no full season last year): project him like a typical fill-in QB
+                base = QB_FILL_IN
+                rows = [r for r in rows if r['pos'] != 'QB']
+                rows.append(dict(id=qb1.get('g') or ('sl_' + norm_name(qb1['n']).replace(' ', '_')), name=qb1['n'], pos='QB',
+                                 proj=round(base * mult, 2), run=0.12, rec=0.0, gp=0, avg=0, t=0, att=0,
+                                 st={k: round(v * mult, 2 if k.endswith('td') else 1) for k, v in QB_FILL_IN_STATS.items()}))
+                note = '%s is expected to start at QB with no games this season yet, so he is projected like a typical fill-in starter.' % qb1['n']
         qbs = [r for r in rows if r['pos'] == 'QB']
         if len(qbs) > 1:
             qbs.sort(key=lambda r: (r['t'] if r['att'] >= 10 else -1, r['proj']), reverse=True)
@@ -353,7 +423,7 @@ def main():
             r.pop('t', None)
             r.pop('att', None)
         rows.sort(key=lambda r: (POS.index(r['pos']), -r['proj']))
-        return rows, (round(ap, 1) if ap else None)
+        return rows, (round(ap, 1) if ap else None), note
 
     NICK = {'ARI': 'Cardinals', 'ATL': 'Falcons', 'BAL': 'Ravens', 'BUF': 'Bills', 'CAR': 'Panthers', 'CHI': 'Bears', 'CIN': 'Bengals',
             'CLE': 'Browns', 'DAL': 'Cowboys', 'DEN': 'Broncos', 'DET': 'Lions', 'GB': 'Packers', 'HOU': 'Texans', 'IND': 'Colts',
@@ -435,8 +505,11 @@ def main():
         if spread is not None and abs(spread) >= 7.5:
             fav = g.home_team if spread > 0 else g.away_team
             flags.append({'k': 'fav', 'team': fav, 't': f'{fav} favored by {abs(spread):g}: big favorites have tended to beat their Vegas points slightly.'})
-        hp, hap = team_players(g.home_team, imp_h)
-        apl, aap = team_players(g.away_team, imp_a)
+        hp, hap, hnote = team_players(g.home_team, imp_h)
+        apl, aap, anote = team_players(g.away_team, imp_a)
+        for t_, n_ in ((g.away_team, anote), (g.home_team, hnote)):
+            if n_:
+                flags.append({'k': 'qb', 'team': t_, 't': t_ + ': ' + n_})
         trends = {g.away_team: team_trends(g.away_team, [r['id'] for r in apl]), g.home_team: team_trends(g.home_team, [r['id'] for r in hp])}
         games.append({
             'id': gid, 'kickoff': g.ko.isoformat() if g.ko is not None else None,
