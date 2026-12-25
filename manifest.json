@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-25T07:17:19Z",
+"updated": "2026-12-25T13:59:46Z",
 "games": [
 {
 "game_id": "2026_01_ARI_LAC",
@@ -2249,7 +2249,7 @@
 "home": "PHI",
 "score_id": 361626,
 "file": "games/2026/2026_16_HOU_PHI.json.gz",
-"sha": "8222ffec5d39"
+"sha": "af1723a4b503"
 }
 ]
 }
