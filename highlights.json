@@ -2537,6 +2537,59 @@
 "title": "San Francisco 49ers vs Los Angeles Chargers Highlights | 2026 NFL Season Week 15"
 }
 },
+"2026_16_BUF_DEN": {
+"last": "2026-12-26T13:51:14Z",
+"plays": {
+"36161003": {
+"id": "10zj6vbN2nw",
+"player": 24102,
+"title": "Merry Billsmas! Josh Allen dots up Kincaid for a Buffalo TD!"
+},
+"36161007": false,
+"36161008": {
+"id": "TKQsFIRGEHs",
+"player": 23227,
+"title": "Allen and Shakir are in lockstep with TD connection!"
+},
+"36161010": {
+"id": "uDxcX_kAaMU",
+"player": 19844,
+"title": "DJ Moore delivers a GIFT to Buffalo in the biggest moment!"
+}
+},
+"plays_last": "2026-12-26T13:51:14Z",
+"plays_tries": 1,
+"tries": 1,
+"video": {
+"at": "2026-12-26T01:40:08Z",
+"embeddable": true,
+"id": "TXUpESg0_fE",
+"title": "Buffalo Bills vs. Denver Broncos Game Highlights | NFL 2026 Season Week 16"
+}
+},
+"2026_16_GB_CHI": {
+"last": "2026-12-26T13:51:12Z",
+"plays": {
+"36160601": false,
+"36160602": {
+"id": "vcBeRE9ZGsY",
+"player": 25922,
+"title": "Can&#39;t guard Golden"
+},
+"36160604": false,
+"36160605": false,
+"36160607": false
+},
+"plays_last": "2026-12-26T13:51:12Z",
+"plays_tries": 1,
+"tries": 1,
+"video": {
+"at": "2026-12-25T21:24:53Z",
+"embeddable": true,
+"id": "Axi2ZDD1OlE",
+"title": "Green Bay Packers vs. Chicago Bears Game Highlights | 2026 NFL Season Week 16"
+}
+},
 "2026_16_HOU_PHI": {
 "last": "2026-12-25T06:12:17Z",
 "plays": {
@@ -2560,6 +2613,27 @@
 "embeddable": true,
 "id": "RgYkDUNpU20",
 "title": "Houston Texans vs Philadelphia Eagles Game Highlights | 2026 NFL Season Week 16"
+}
+},
+"2026_16_LA_SEA": {
+"last": "2026-12-26T13:51:15Z",
+"plays": {
+"36163001": false,
+"36163003": false,
+"36163005": {
+"id": "VPK1RMyeF-A",
+"player": 23157,
+"title": "JSN is the gift that just keeps on giving"
+}
+},
+"plays_last": "2026-12-26T13:51:15Z",
+"plays_tries": 1,
+"tries": 1,
+"video": {
+"at": "2026-12-26T04:45:21Z",
+"embeddable": true,
+"id": "4S-OBlE3pSU",
+"title": "Los Angeles Rams vs Seattle Seahawks Game Highlights | 2026 NFL Season Week 16 Christmas Day"
 }
 }
 }
