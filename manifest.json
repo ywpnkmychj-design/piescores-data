@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-26T13:51:16Z",
+"updated": "2026-12-26T18:53:49Z",
 "games": [
 {
 "game_id": "2026_01_ARI_LAC",
@@ -2249,7 +2249,7 @@
 "home": "DEN",
 "score_id": 361610,
 "file": "games/2026/2026_16_BUF_DEN.json.gz",
-"sha": "04ad667a2770"
+"sha": "296a014e7e46"
 },
 {
 "game_id": "2026_16_GB_CHI",
@@ -2259,7 +2259,7 @@
 "home": "CHI",
 "score_id": 361606,
 "file": "games/2026/2026_16_GB_CHI.json.gz",
-"sha": "745e102423e6"
+"sha": "b1e326f19049"
 },
 {
 "game_id": "2026_16_HOU_PHI",
@@ -2279,7 +2279,7 @@
 "home": "SEA",
 "score_id": 361630,
 "file": "games/2026/2026_16_LA_SEA.json.gz",
-"sha": "21bf13431276"
+"sha": "06f312009193"
 }
 ]
 }
