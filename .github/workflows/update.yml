@@ -49,6 +49,8 @@ jobs:
         continue-on-error: true
       - run: python projections.py   # Projections page: next week's projected fantasy points (frozen at each kickoff)
         continue-on-error: true
+      - run: python gamelogs.py   # player pages: game-by-game stats for every season (first run fills 1999 on)
+        continue-on-error: true
       - name: Save new games
         run: |
           git config user.name "piescores-bot"
@@ -57,6 +59,7 @@ jobs:
           if [ -d advanced ]; then git add advanced; fi
           if [ -d timeline ]; then git add timeline; fi
           if [ -d projections ]; then git add projections; fi
+          if [ -d gamelogs ]; then git add gamelogs; fi
           for f in highlights.json players.json.gz players_meta.json play_test.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           git diff --cached --quiet || git commit -m "Add finished games $(date -u +%Y-%m-%d)"
           git push
