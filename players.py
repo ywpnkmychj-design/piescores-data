@@ -44,6 +44,51 @@ def num(v, d=0):
         return d
 
 
+def contract_years(hist, season):
+    """Year-by-year cap view of one contract (OverTheCap season_history), from `season` on.
+    Dead money if released before a season counts: the remaining signing-bonus charges, the remaining charges of option
+    bonuses ALREADY PAID (an option bonus that would be paid later is never paid if he is cut first), and guaranteed
+    cash still owed (OverTheCap's guaranteed_salary includes guaranteed bonuses due that year, so each bonus is counted once).
+    Void years (placeholder seasons that exist only to spread bonus charges) are included in the charges but not shown.
+    A June 1 release puts only that season's charges on that season's cap; the rest moves to the next season."""
+    rows = sorted([h for h in hist if str(h.get('year', '')).isdigit()], key=lambda h: int(h['year']))
+    if not rows:
+        return [], None
+    last = int(rows[-1]['year'])
+    # split the option-bonus charges into the separate bonuses (each paid in the year its charges start, spread over up to 5 years)
+    bonuses = []
+    for h in rows:
+        y = int(h['year'])
+        have = sum(b['per'] for b in bonuses if b['start'] <= y <= b['end'])
+        extra = num(h.get('option_bonus')) - have
+        if extra > 0.005:
+            bonuses.append({'start': y, 'per': extra, 'end': min(y + 4, last)})
+    def opt_charge(y, paid_before):
+        return sum(b['per'] for b in bonuses if b['start'] < paid_before and b['start'] <= y <= b['end'])
+    fut = [h for h in rows if int(h['year']) >= season]
+    out_rows, out = [], None
+    for i, h in enumerate(fut):
+        y = int(h['year'])
+        cap, base = num(h.get('cap_number')), num(h.get('base_salary'))
+        if cap <= 0 or base >= 99 or cap < base * 0.99:
+            continue   # void / placeholder year
+        rest = fut[i:]
+        sign_left = sum(num(x.get('prorated_bonus')) for x in rest)
+        opt_left = sum(opt_charge(int(x['year']), y) for x in rest)
+        gtd_left = sum(num(x.get('guaranteed_salary')) for x in rest)
+        dead = sign_left + opt_left + gtd_left
+        # June 1 release: only this season's charges (and this season's guaranteed cash) hit this season
+        dead_now_j1 = num(h.get('prorated_bonus')) + opt_charge(y, y) + num(h.get('guaranteed_salary'))
+        dead_next_j1 = dead - dead_now_j1
+        save, save_j1 = cap - dead, cap - dead_now_j1
+        out_rows.append({'y': y, 'cap': round(cap, 3), 'pct': round(num(h.get('cap_percent')) * 100, 2), 'base': round(base, 3),
+                         'pro': round(num(h.get('prorated_bonus')) + num(h.get('option_bonus')), 3), 'gtd': round(num(h.get('guaranteed_salary')), 3),
+                         'dead': round(dead, 3), 'save': round(save, 3), 'dj1': round(dead_now_j1, 3), 'dj1n': round(dead_next_j1, 3), 'sj1': round(save_j1, 3)})
+        if out is None and y > season and gtd_left <= 0.001 and (save > 0 or save_j1 > 0):
+            out = {'y': y, 'june1': save <= 0}
+    return out_rows, out
+
+
 def slugify(s):
     s = re.sub(r"[^a-z0-9]+", '-', str(s).lower().replace("'", '')).strip('-')
     return s or 'player'
@@ -112,35 +157,21 @@ def main(season):
             contracts[g] = {k: (round(float(getattr(r, k)), 3) if k in ('value', 'apy', 'guaranteed') else int(num(getattr(r, k))))
                             for k in ('year_signed', 'years', 'value', 'apy', 'guaranteed') if pd.notna(getattr(r, k, None))}
             contracts[g]['team'] = TEAM_FIX.get(str(getattr(r, 'team', '') or ''), str(getattr(r, 'team', '') or ''))
-            # Year by year from this season on: cap hit, dead money if released before that season (remaining prorated
-            # bonus + remaining guaranteed salary, pre-June 1), and the first year a release saves cap room with no
-            # guaranteed salary left ("potential out"). Void/placeholder years (cap hit below base salary) are not shown.
+            # Year by year from this season on (see contract_years): cap hit, dead money and cap savings for a release
+            # before each season and for a June 1 release, and the first year a release saves cap room ("potential out").
             hist = getattr(r, 'season_history', None)
             try:
                 hist = [h for h in list(hist) if str(h.get('year', '')).isdigit()]
             except Exception:
                 hist = []
-            fut = sorted([h for h in hist if int(h['year']) >= season], key=lambda h: int(h['year']))
-            yrs, out = [], None
-            for i, h in enumerate(fut):
-                f = lambda k, x=h: num(x.get(k))
-                cap, base = f('cap_number'), f('base_salary')
-                rest = fut[i:]
-                dead = sum(num(x.get('prorated_bonus')) + num(x.get('option_bonus')) + num(x.get('guaranteed_salary')) for x in rest)
-                if cap <= 0 or cap < base * 0.99:
-                    continue   # void / placeholder year
-                gtd_left = sum(num(x.get('guaranteed_salary')) for x in rest)
-                save = cap - dead
-                yrs.append({'y': int(h['year']), 'cap': round(cap, 3), 'pct': round(num(h.get('cap_percent')) * 100, 2), 'base': round(base, 3),
-                            'pro': round(f('prorated_bonus') + f('option_bonus'), 3), 'gtd': round(f('guaranteed_salary'), 3),
-                            'dead': round(dead, 3), 'save': round(save, 3)})
-                if out is None and int(h['year']) > season and gtd_left <= 0.001 and save > 0:
-                    out = int(h['year'])
+            yrs, out = contract_years(hist, season)
             if yrs:
                 contracts[g]['by_year'] = yrs
                 contracts[g]['season'] = int(season)
                 if out:
-                    contracts[g]['out'] = out
+                    contracts[g]['out'] = out['y']
+                    if out['june1']:
+                        contracts[g]['out_j1'] = 1   # the out only works as a June 1 release
     except Exception as e:
         print('contracts skipped:', str(e)[:160])
 
