@@ -55,6 +55,7 @@ def main(season):
     roster = pd.read_csv(get(f'roster_{season}.csv', f'{REL}/weekly_rosters/roster_weekly_{season}.csv'), low_memory=False)
 
     fd = {k: v for k, v in zip(ids.gsis_id, ids.fantasy_data_id) if isinstance(k, str) and pd.notna(v)}
+    espn = {k: int(float(v)) for k, v in zip(ids.gsis_id, ids.espn_id) if isinstance(k, str) and pd.notna(v) and str(v).replace('.', '', 1).isdigit()}   # for player news
     fd.update({k: v for k, v in zip(roster.gsis_id, roster.fantasy_data_id) if isinstance(k, str) and pd.notna(v)})
 
     def pid(gsis):   # same rule as update.py's player_id()
@@ -169,6 +170,8 @@ def main(season):
                 p['team'] = TEAM_FIX.get(p['latest_team'], p['latest_team'])
         if g in contracts:
             p['contract'] = contracts[g]
+        if g in espn:
+            p['espn'] = espn[g]
         base = slugify(name)
         slug = base if base not in slugs else f'{base}-{pid(g)}'
         slugs[slug] = g

@@ -122,7 +122,8 @@ def sleeper_status():
                     continue
                 keep.append({'n': p.get('full_name') or ((p.get('first_name') or '') + ' ' + (p.get('last_name') or '')).strip(),
                              'tm': SLEEPER_TEAM.get(p['team'], p['team']), 'pos': p['position'], 'inj': p.get('injury_status'),
-                             'dc': p.get('depth_chart_order'), 'g': p.get('gsis_id')})
+                             'dc': p.get('depth_chart_order'), 'g': p.get('gsis_id'),
+                             'bp': p.get('injury_body_part'), 'pr': p.get('practice_participation')})
             data = {'t': datetime.datetime.now(datetime.timezone.utc).timestamp(), 'players': keep}
             json.dump(data, open(path, 'w'), separators=(',', ':'))
         except Exception as e:
