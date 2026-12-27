@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-27T07:03:31Z",
+"updated": "2026-12-27T08:08:15Z",
 "games": [
 {
 "game_id": "2026_01_ARI_LAC",
@@ -2299,7 +2299,7 @@
 "home": "MIN",
 "score_id": 361620,
 "file": "games/2026/2026_16_WAS_MIN.json.gz",
-"sha": "703c8800279a"
+"sha": "a0b375745ff8"
 }
 ]
 }
