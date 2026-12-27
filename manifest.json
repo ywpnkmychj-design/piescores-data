@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-27T05:58:58Z",
+"updated": "2026-12-27T07:03:31Z",
 "games": [
 {
 "game_id": "2026_01_ARI_LAC",
@@ -2259,7 +2259,7 @@
 "home": "IND",
 "score_id": 361614,
 "file": "games/2026/2026_16_CIN_IND.json.gz",
-"sha": "4a6cf4bef89e"
+"sha": "c526c050c8fb"
 },
 {
 "game_id": "2026_16_GB_CHI",
@@ -2299,7 +2299,7 @@
 "home": "MIN",
 "score_id": 361620,
 "file": "games/2026/2026_16_WAS_MIN.json.gz",
-"sha": "4bdbc3d38294"
+"sha": "703c8800279a"
 }
 ]
 }
