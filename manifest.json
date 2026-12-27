@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-26T18:53:49Z",
+"updated": "2026-12-27T05:58:58Z",
 "games": [
 {
 "game_id": "2026_01_ARI_LAC",
@@ -2252,6 +2252,16 @@
 "sha": "296a014e7e46"
 },
 {
+"game_id": "2026_16_CIN_IND",
+"season": "2026REG",
+"week": 16,
+"away": "CIN",
+"home": "IND",
+"score_id": 361614,
+"file": "games/2026/2026_16_CIN_IND.json.gz",
+"sha": "4a6cf4bef89e"
+},
+{
 "game_id": "2026_16_GB_CHI",
 "season": "2026REG",
 "week": 16,
@@ -2280,6 +2290,16 @@
 "score_id": 361630,
 "file": "games/2026/2026_16_LA_SEA.json.gz",
 "sha": "06f312009193"
+},
+{
+"game_id": "2026_16_WAS_MIN",
+"season": "2026REG",
+"week": 16,
+"away": "WAS",
+"home": "MIN",
+"score_id": 361620,
+"file": "games/2026/2026_16_WAS_MIN.json.gz",
+"sha": "4bdbc3d38294"
 }
 ]
 }
