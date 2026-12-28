@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-27T23:42:29Z",
+"updated": "2026-12-28T01:34:41Z",
 "games": [
 {
 "game_id": "2026_01_ARI_LAC",
@@ -2289,7 +2289,7 @@
 "home": "BAL",
 "score_id": 361603,
 "file": "games/2026/2026_16_CLE_BAL.json.gz",
-"sha": "3f5a0dc85fd1"
+"sha": "506a4298f69d"
 },
 {
 "game_id": "2026_16_GB_CHI",
@@ -2319,7 +2319,7 @@
 "home": "MIA",
 "score_id": 361619,
 "file": "games/2026/2026_16_LAC_MIA.json.gz",
-"sha": "72b3b729103c"
+"sha": "4ee3881c2fa3"
 },
 {
 "game_id": "2026_16_LA_SEA",
@@ -2339,7 +2339,17 @@
 "home": "NYJ",
 "score_id": 361624,
 "file": "games/2026/2026_16_NE_NYJ.json.gz",
-"sha": "772d941ceeb1"
+"sha": "98b8381ce99b"
+},
+{
+"game_id": "2026_16_SF_KC",
+"season": "2026REG",
+"week": 16,
+"away": "SF",
+"home": "KC",
+"score_id": 361616,
+"file": "games/2026/2026_16_SF_KC.json.gz",
+"sha": "3af2c7eb819c"
 },
 {
 "game_id": "2026_16_TB_ATL",
@@ -2349,7 +2359,17 @@
 "home": "ATL",
 "score_id": 361602,
 "file": "games/2026/2026_16_TB_ATL.json.gz",
-"sha": "5294981a9a65"
+"sha": "214ce1aa4a26"
+},
+{
+"game_id": "2026_16_TEN_LV",
+"season": "2026REG",
+"week": 16,
+"away": "TEN",
+"home": "LV",
+"score_id": 361625,
+"file": "games/2026/2026_16_TEN_LV.json.gz",
+"sha": "5f5dd117fe10"
 },
 {
 "game_id": "2026_16_WAS_MIN",
