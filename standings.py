@@ -266,7 +266,21 @@ def bracket(G, conf_seeds, reg_done, teams=None, trust_seeds=True):
         x = P[P.game_type == k]
         if len(x):
             dates[ROUND[k]] = [str(x.gameday.min()), str(x.gameday.max())]
+    # rounds not on the schedule yet: the usual pattern after the last regular-season Sunday
+    # (wild card Saturday to Monday, divisional Saturday and Sunday, conference Sunday, Super Bowl two weeks later)
+    reg = G[G.game_type == 'REG']
+    expected = {}
+    if len(reg):
+        last = datetime.date.fromisoformat(str(reg.gameday.max()))
+        sun = last + datetime.timedelta(days=(6 - last.weekday()) % 7)   # that week's Sunday
+        d = lambda n: (sun + datetime.timedelta(days=n)).isoformat()
+        guess = {'wc': [d(6), d(8)], 'div': [d(13), d(14)], 'con': [d(21), d(21)], 'sb': [d(35), d(35)]}
+        for k, v in guess.items():
+            if k not in dates:
+                dates[k] = v
+                expected[k] = True
     out['dates'] = dates
+    out['dates_expected'] = expected
     return out
 
 
@@ -318,7 +332,7 @@ def main():
         'teams': teams, 'conferences': conferences,
         'bracket': bracket(G, {c: conferences[c]['seeds'] for c in conferences}, reg_done, trust_seeds=(src == 'espn')),
     }
-    for name in ('current.json', '%d.json' % season):
+    for name in (['current.json'] if season == season_now() else []) + ['%d.json' % season]:
         with open(os.path.join(OUT, name), 'w') as f:
             json.dump(data, f, separators=(',', ':'))
     print('standings: season %d through week %d from %s' % (season, week, src))
