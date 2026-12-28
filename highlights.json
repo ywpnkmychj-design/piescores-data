@@ -2640,8 +2640,8 @@
 "36161410": false,
 "36161411": false
 },
-"plays_last": "2026-12-27T18:54:12Z",
-"plays_tries": 2,
+"plays_last": "2026-12-28T03:08:19Z",
+"plays_tries": 3,
 "tries": 1,
 "video": {
 "at": "2026-12-27T00:49:56Z",
@@ -2817,7 +2817,24 @@
 }
 },
 "2026_16_TEN_LV": {
-"plays": {}
+"last": "2026-12-28T03:08:23Z",
+"plays": {
+"36162503": {
+"id": "ZDhQ-kTwOa0",
+"player": 25868,
+"title": "Jeanty makes moves and skirts in for a TD!"
+},
+"36162507": false
+},
+"plays_last": "2026-12-28T03:08:23Z",
+"plays_tries": 1,
+"tries": 1,
+"video": {
+"at": "2026-12-28T00:28:52Z",
+"embeddable": true,
+"id": "BKL-vXPyBV0",
+"title": "Tennessee Titans vs Las Vegas Raiders Game Highlights | 2026 NFL Season Week 16"
+}
 },
 "2026_16_WAS_MIN": {
 "last": "2026-12-27T05:58:57Z",
@@ -2834,8 +2851,8 @@
 "title": "Williams outruns everyone for a Commanders&#39; TD!"
 }
 },
-"plays_last": "2026-12-27T18:54:14Z",
-"plays_tries": 2,
+"plays_last": "2026-12-28T03:08:21Z",
+"plays_tries": 3,
 "tries": 1,
 "video": {
 "at": "2026-12-27T04:20:27Z",
