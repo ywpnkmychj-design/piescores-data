@@ -2716,6 +2716,38 @@
 "title": "Houston Texans vs Philadelphia Eagles Game Highlights | 2026 NFL Season Week 16"
 }
 },
+"2026_16_JAX_DAL": {
+"last": "2026-12-28T06:19:25Z",
+"plays": {
+"36160901": {
+"id": "luKJnmtCskI",
+"player": 25898,
+"title": "Tuten is untouched on a Jags&#39; TD!"
+},
+"36160902": false,
+"36160904": {
+"id": "fQNkD952T0o",
+"player": 23153,
+"title": "Dak dials up Pickens for a Cowboys&#39; score!"
+},
+"36160906": {
+"id": "fQNkD952T0o",
+"player": 23153,
+"title": "Dak dials up Pickens for a Cowboys&#39; score!"
+},
+"36160908": false,
+"36160909": false
+},
+"plays_last": "2026-12-28T06:19:25Z",
+"plays_tries": 1,
+"tries": 1,
+"video": {
+"at": "2026-12-28T05:00:20Z",
+"embeddable": true,
+"id": "NedkF2zVDsE",
+"title": "Jacksonville Jaguars vs Dallas Cowboys Game Highlights | 2026 NFL Season Week 16"
+}
+},
 "2026_16_LAC_MIA": {
 "last": "2026-12-27T23:42:27Z",
 "plays": {

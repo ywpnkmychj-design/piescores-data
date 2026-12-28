@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-28T04:21:39Z",
+"updated": "2026-12-28T06:19:26Z",
 "games": [
 {
 "game_id": "2026_01_ARI_LAC",
@@ -2312,6 +2312,16 @@
 "sha": "af1723a4b503"
 },
 {
+"game_id": "2026_16_JAX_DAL",
+"season": "2026REG",
+"week": 16,
+"away": "JAX",
+"home": "DAL",
+"score_id": 361609,
+"file": "games/2026/2026_16_JAX_DAL.json.gz",
+"sha": "9fd26c48d7b5"
+},
+{
 "game_id": "2026_16_LAC_MIA",
 "season": "2026REG",
 "week": 16,
@@ -2349,7 +2359,7 @@
 "home": "KC",
 "score_id": 361616,
 "file": "games/2026/2026_16_SF_KC.json.gz",
-"sha": "0db28eb54074"
+"sha": "67caa1e9d131"
 },
 {
 "game_id": "2026_16_TB_ATL",
