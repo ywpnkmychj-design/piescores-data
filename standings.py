@@ -173,7 +173,7 @@ def game_rec(g, seed):
     if g is None:
         return None
     played = pd.notna(g.home_score) and pd.notna(g.away_score)
-    r = {'home': g.home_team, 'away': g.away_team, 'hs': seed.get(g.home_team), 'as': seed.get(g.away_team),
+    r = {'home': g.home_team, 'away': g.away_team, 'hs': seed.get(g.home_team), 'as': seed.get(g.away_team), 'week': int(g.week),
          'kick': kickoff(g), 'final': bool(played), 'neutral': bool(getattr(g, 'location', '') == 'Neutral')}
     if played:
         r['hsc'] = int(g.home_score); r['asc'] = int(g.away_score)
