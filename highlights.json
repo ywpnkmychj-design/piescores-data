@@ -2563,8 +2563,8 @@
 "title": "SAINTS&#39; INT! Leads to a TD from Estime!"
 }
 },
-"plays_last": "2026-12-27T22:46:44Z",
-"plays_tries": 1,
+"plays_last": "2026-12-28T07:38:15Z",
+"plays_tries": 2,
 "tries": 1,
 "video": {
 "at": "2026-12-27T21:37:20Z",
@@ -2608,10 +2608,14 @@
 "plays": {
 "36162801": false,
 "36162804": false,
-"36162805": false
+"36162805": {
+"id": "v309V7u61uI",
+"player": 28045,
+"title": "Every Drew Allar Pass and Rush | Week 16 vs Panthers"
+}
 },
-"plays_last": "2026-12-27T22:46:45Z",
-"plays_tries": 1,
+"plays_last": "2026-12-28T07:38:16Z",
+"plays_tries": 2,
 "tries": 1,
 "video": {
 "at": "2026-12-27T21:27:16Z",

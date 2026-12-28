@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-28T06:19:26Z",
+"updated": "2026-12-28T07:38:19Z",
 "games": [
 {
 "game_id": "2026_01_ARI_LAC",
@@ -2269,7 +2269,7 @@
 "home": "PIT",
 "score_id": 361628,
 "file": "games/2026/2026_16_CAR_PIT.json.gz",
-"sha": "e401ca78be00"
+"sha": "43e492675bd7"
 },
 {
 "game_id": "2026_16_CIN_IND",
@@ -2319,7 +2319,7 @@
 "home": "DAL",
 "score_id": 361609,
 "file": "games/2026/2026_16_JAX_DAL.json.gz",
-"sha": "9fd26c48d7b5"
+"sha": "6504ea78ed0c"
 },
 {
 "game_id": "2026_16_LAC_MIA",
