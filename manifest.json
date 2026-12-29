@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-29T07:30:50Z",
+"updated": "2026-12-29T14:08:06Z",
 "games": [
 {
 "game_id": "2026_01_ARI_LAC",
@@ -2359,7 +2359,7 @@
 "home": "DET",
 "score_id": 361611,
 "file": "games/2026/2026_16_NYG_DET.json.gz",
-"sha": "f46f8eb079b7"
+"sha": "befa5bdc4ada"
 },
 {
 "game_id": "2026_16_SF_KC",
