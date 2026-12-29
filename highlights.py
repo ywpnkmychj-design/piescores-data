@@ -8,6 +8,7 @@ The free YouTube allowance is 10,000 units a day: a search costs 100, a video ch
 """
 import datetime
 import html
+from zoneinfo import ZoneInfo
 import json
 import os
 import re
@@ -17,6 +18,11 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 PATH = os.path.join(HERE, 'highlights.json')
 NFL_CHANNEL = 'UCDVYQ4Zhbm3S2dlz7P1GBDg'   # youtube.com/@NFL
+ESPN_CHANNEL = 'UCiWLfSweyRNmLpgEHekhoAg'   # youtube.com/@espn: backup for touchdowns the NFL channel has no clip for
+# The daily allowance (10,000 units) resets at midnight Pacific. ESPN is searched only while the day's total stays
+# well below it, and at most ESPN_DAY units a day (3 searches), one per game.
+DAY_SAFE = 6000
+ESPN_DAY = 300
 BUDGET = int(os.environ.get('YT_BUDGET', '4500'))   # units per run (two runs a day)
 RESERVE = 1600   # units kept for recent games in each run (about 15 games)
 PLAYS = os.environ.get('HIGHLIGHT_PLAYS', '0') == '1'   # Phase 2: single-play clips (off until reviewed)
@@ -196,6 +202,12 @@ class Finder:
     def __init__(self):
         self.key = os.environ.get('YOUTUBE_API_KEY', '').strip()
         self.data = json.load(open(PATH)) if os.path.exists(PATH) else {}
+        # YouTube units used today (all runs), kept in highlights.json under "_usage"
+        today = datetime.datetime.now(ZoneInfo('America/Los_Angeles')).strftime('%Y-%m-%d')
+        u = self.data.get('_usage') if isinstance(self.data.get('_usage'), dict) else {}
+        self.usage = u if u.get('day') == today else {'day': today, 'units': 0, 'espn': 0}
+        self.data['_usage'] = self.usage
+        self.espn_spent = 0
         self.spent = 0
         self.log = []
         self.test_games = []   # game ids used by the play-clip test
@@ -217,8 +229,14 @@ class Finder:
             self.spent = BUDGET
             return None
 
-    def _search(self, q, after, before, n=10):
-        res = self._get('search', {'part': 'snippet', 'channelId': NFL_CHANNEL, 'q': q, 'type': 'video',
+    def espn_ok(self):
+        """Room for one more ESPN search today, keeping the day's total well under the allowance?"""
+        return (self.key and self.spent + 100 <= BUDGET
+                and self.usage.get('units', 0) + self.spent + 100 <= DAY_SAFE
+                and self.usage.get('espn', 0) + self.espn_spent + 100 <= ESPN_DAY)
+
+    def _search(self, q, after, before, n=10, channel=NFL_CHANNEL):
+        res = self._get('search', {'part': 'snippet', 'channelId': channel, 'q': q, 'type': 'video',
                                    'maxResults': n, 'order': 'relevance',
                                    'publishedAfter': after.strftime('%Y-%m-%dT00:00:00Z'),
                                    'publishedBefore': before.strftime('%Y-%m-%dT00:00:00Z')}, 100)
@@ -353,6 +371,19 @@ class Finder:
             res = clip_assign([(str(s2['ScoringPlayID']), s2['name'], s2.get('length'), s2.get('how')) for s2 in todo], pool, names, used, times, nth)
             for p2 in res:
                 stage.setdefault(p2, 'player search')
+        # ESPN backup: one search per game, for a touchdown still without a clip, only while the day has room
+        left = [sp for sp in todo if str(sp['ScoringPlayID']) not in res]
+        if left and not testing and self.espn_ok():
+            name = left[0]['name']
+            more = self._search(f'{name} touchdown', gameday, end, 10, ESPN_CHANNEL)
+            if more is not None:
+                self.espn_spent += 100
+                self.log.append(f'ESPN search for {name} ({game_id})')
+                pool.update({v['id']: v['title'] for v in more})
+                times.update({v['id']: v.get('at', '') for v in more})
+                res = clip_assign([(str(s2['ScoringPlayID']), s2['name'], s2.get('length'), s2.get('how')) for s2 in todo], pool, names, used, times, nth)
+                for p2 in res:
+                    stage.setdefault(p2, 'ESPN search')
         for sp in todo:
             pid = str(sp['ScoringPlayID'])
             hit = {'id': res[pid], 'title': pool[res[pid]], 'player': sp.get('player')} if pid in res else None
@@ -380,6 +411,9 @@ class Finder:
         return True
 
     def save(self):
+        self.usage['units'] = self.usage.get('units', 0) + self.spent
+        self.usage['espn'] = self.usage.get('espn', 0) + self.espn_spent
+        self.data['_usage'] = self.usage
         json.dump(self.data, open(PATH, 'w'), indent=0, sort_keys=True)
         if PLAY_TEST:
             found = sum(1 for t in self.test_log if t.get('match'))
