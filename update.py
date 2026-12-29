@@ -576,8 +576,9 @@ def scoring_list(row):
             kind = 'touchdown'
         else:
             continue   # touchdowns only: no field goal clips
+        how = {'RushingTouchdown': 'run', 'ReceivingTouchdown': 'catch'}.get(t, 'return')   # pass or run decides some clips
         out.append({'ScoringPlayID': sd['ScoringPlayID'], 'name': names.get(sd.get('PlayerID'), ''), 'kind': kind,
-                    'length': sd.get('Length'), 'player': sd.get('PlayerID')})
+                    'length': sd.get('Length'), 'player': sd.get('PlayerID'), 'how': how})
     return out
 
 def main():

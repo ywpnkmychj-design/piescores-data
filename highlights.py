@@ -60,7 +60,36 @@ def _find(t, word):
     m = re.search(r'(?<![a-z])' + re.escape(word) + r'(?![a-z])', t)
     return m.start() if m else -1
 
-def clip_score(title, name, yards, others):
+# what kind of touchdown a title describes: a catch, a run, or not said
+CLIP_CATCH = ('td pass', 'touchdown pass', ' pass ', 'pass!', 'pass.', 'catch', 'grab', 'snag', 'hauls in', 'reels in', 'reception',
+              'throw', 'dime', 'connects with', 'one-handed', 'over the middle', 'back shoulder')
+CLIP_RUN = (' run', ' rush', 'runs ', 'runs!', 'rushing', 'scamper', 'carries', 'plunge', 'punches it in', 'dives in', 'dives for',
+            'bulldoz', 'rumbles', 'bounces it', 'up the gut', 'sneak', 'walks in', 'waltzes in', 'jaunt', 'scoots')
+ORD = {'1st': 1, 'first': 1, '2nd': 2, 'second': 2, '3rd': 3, 'third': 3, '4th': 4, 'fourth': 4}
+
+def clip_how(title, name=''):
+    t = ' ' + html.unescape(title).lower() + ' '
+    c = any(w in t for w in CLIP_CATCH)
+    _, last, _ = _name_parts(name) if name else ('', '', '')
+    if last:   # "Goff to Gibbs", "Gibbs from Goff": a pass to this player
+        nm = r'(?:' + re.escape(name.lower()) + '|' + re.escape(last) + r')'
+        if (re.search(r'(?<![a-z])(?:to|finds|hits|connects with) ' + nm + r'(?![a-z])', t)
+                or re.search(re.escape(last) + r'[^.!?]{0,25} from (?!\d|the |inside|out|deep|close)[a-z]', t)):
+            c = True
+    r = any(w in t for w in CLIP_RUN)
+    if c and not r: return 'catch'
+    if r and not c: return 'run'
+    return None
+
+def clip_ord(title):
+    """'his 2nd for the day', 'second TD', 'hat trick' -> which of the player's touchdowns (1, 2, 3...), else None."""
+    t = html.unescape(title).lower()
+    if 'hat trick' in t or 'hat-trick' in t: return 3
+    m = re.search(r'(?<![a-z0-9])(1st|first|2nd|second|3rd|third|4th|fourth)(?:\s+(?:td|touchdown|score|one|of the|for the|of his|on the))',
+                  t) or re.search(r'(?:his|gets|grabs|scores|adds|with)\s+(?:his\s+)?(1st|first|2nd|second|3rd|third|4th|fourth)(?![a-z])', t)
+    return ORD[m.group(1)] if m else None
+
+def clip_score(title, name, yards, others, how=None):
     t = ' ' + html.unescape(title).lower() + ' '
     if any(s in t for s in CLIP_SKIP):
         return 0
@@ -75,7 +104,10 @@ def clip_score(title, name, yards, others):
     if nums:
         if not yards or int(yards) not in nums: return 0
         s += 3
-    if any(w in t for w in CLIP_SCORE): s += 2
+    if any(w in t for w in CLIP_SCORE) or clip_ord(title): s += 2
+    if how in ('catch', 'run'):
+        ch = clip_how(title, name)
+        if ch and ch != how: return 0   # a TD pass clip is not his touchdown run, and the other way round
     # another scorer named after a passing verb that follows this name: the clip is that player's TD (this one threw it)
     for o in others:
         _, ol, _ = _name_parts(o)
@@ -84,47 +116,80 @@ def clip_score(title, name, yards, others):
             return 0
     return s
 
-def clip_assign(plays, pool, all_names, used=(), times=None):
-    """plays: [(pid, name, yards)], pool: {vid: title}. Greedy best pairs; a player with 2+ TDs needs the distance."""
+def clip_assign(plays, pool, all_names, used=(), times=None, nth=None):
+    """plays: [(pid, name, yards, how)], pool: {vid: title}. Greedy best pairs. For a player with 2+ TDs a clip must
+    say which one: the distance, the kind (a catch vs a run), or the order ("his 2nd for the day")."""
+    plays = [tuple(p) + (None,) * (4 - len(p)) for p in plays]
     names = list(all_names)
     count = {n: names.count(n) for n in names}
+    order = dict(nth or {})   # pid -> 1, 2, 3 for each of a player's touchdowns (scoring play IDs run in game order)
+    for n in ([] if nth else set(names)):
+        mine = sorted([p for p in plays if p[1] == n], key=lambda p: int(p[0]) if str(p[0]).isdigit() else 0)
+        for i, p in enumerate(mine, 1):
+            order[p[0]] = i
+    mine_of = {n: [p for p in plays if p[1] == n] for n in set(names)}
+
+    def fits(title, pid, n, y, how):
+        """Could this clip be this touchdown? (not another of the same player's)"""
+        s = clip_score(title, n, y, [o for o in names if o != n], how if count[n] > 1 else None)
+        if s < 3: return 0
+        k = clip_ord(title)
+        if k and count[n] > 1 and order.get(pid) and k != order[pid]: return 0
+        return s
+
+    def says_which(title, pid, n):
+        """Only one of the player's touchdowns fits this clip."""
+        if re.search(r'\d+[- ]?(?:yard|yd)', title.lower()): return True
+        return [q[0] for q in mine_of[n] if fits(title, q[0], n, q[2], q[3])] == [pid]
+
     pairs = []
-    for pid, n, y in plays:
+    for pid, n, y, how in plays:
         for vid, title in pool.items():
-            s = clip_score(title, n, y, [o for o in names if o != n])
-            if s < 3: continue          # first name alone needs a scoring word; name alone needs nothing more
-            if count[n] > 1 and not re.search(r'\d+[- ]?(?:yard|yd)', title.lower()): continue   # which of his TDs? unknown
+            s = fits(title, pid, n, y, how)
+            if not s: continue
+            if count[n] > 1 and not says_which(title, pid, n): continue   # which of his TDs? unknown
             pairs.append((s, pid, vid))
     pairs.sort(reverse=True)
     out, used = {}, set(used)
     for s, pid, vid in pairs:
         if pid in out or vid in used: continue
         out[pid] = vid; used.add(vid)
-    # a player with 2+ TDs whose clips don't give the distance: if there is one scoring clip per touchdown,
+    # a player with 2+ TDs whose clips don't say which: if there is one scoring clip per touchdown,
     # match them in order (the NFL posts each clip minutes after the play, so the earlier clip is the earlier TD)
     times = times or {}
     for n in [x for x in dict.fromkeys(names) if count[x] > 1]:
-        open_ = sorted([(pid, y) for pid, nn, y in plays if nn == n and pid not in out],
-                       key=lambda p: int(p[0]) if str(p[0]).isdigit() else 0)   # scoring play IDs run in game order
+        open_ = sorted([(pid, y, how) for pid, nn, y, how in plays if nn == n and pid not in out],
+                       key=lambda p: int(p[0]) if str(p[0]).isdigit() else 0)
         if len(open_) < 2:
             continue
         others = [o for o in names if o != n]
         c = [vid for vid, t in pool.items() if vid not in used and clip_score(t, n, None, others) >= 5]
         if len(c) == len(open_) and all(times.get(v) for v in c):
-            for (pid, _), vid in zip(open_, sorted(c, key=lambda v: times[v])):
-                out[pid] = vid; used.add(vid)
-    # otherwise one clip that doesn't say which TD: show it on each of his touchdowns still without one
+            z = list(zip(open_, sorted(c, key=lambda v: times[v])))
+            if all(fits(pool[vid], pid, n, y, how) for (pid, y, how), vid in z):
+                for (pid, _, _), vid in z:
+                    out[pid] = vid; used.add(vid)
+    # otherwise one clip that doesn't say which TD: show it on each of his touchdowns it could be
+    # (never on one it can't be: a TD pass clip stays off his touchdown run)
     loose = {}
-    for pid, n, y in plays:
+    for pid, n, y, how in plays:
         if pid in out or count[n] < 2: continue
-        if n not in loose:
-            c = [(clip_score(t, n, y, [o for o in names if o != n]), vid) for vid, t in pool.items() if vid not in used]
-            c = [x for x in c if x[0] >= 3]
-            loose[n] = max(c)[1] if c else None
-        if loose[n]:
-            out[pid] = loose[n]
-    used.update(v for v in loose.values() if v)
+        c = [(fits(t, pid, n, y, how), vid) for vid, t in pool.items() if vid not in used]
+        c = [x for x in c if x[0] >= 3]
+        if c:
+            loose.setdefault(n, max(c)[1])
+            if fits(pool[loose[n]], pid, n, y, how):
+                out[pid] = loose[n]
+    used.update(loose.values())
     return out
+
+
+def clip_conflict(title, name, how, k):
+    """A stored clip that turns out to be another play (kind or order says so): look again."""
+    ch = clip_how(title, name or '')
+    if how in ('catch', 'run') and ch and ch != how: return True
+    o = clip_ord(title)
+    return bool(o and k and o != k)
 
 
 class Finder:
@@ -236,6 +301,19 @@ class Finder:
         plays = rec.setdefault('plays', {})
         tds = [sp for sp in scoring_plays if sp.get('kind') == 'touchdown' and sp.get('name')]
         names = [sp['name'] for sp in tds]
+        # stored clips that the title shows are another play (a TD pass clip on a touchdown run, "his 2nd" on his 1st): look again
+        nth, seen = {}, {}
+        for sp in sorted(tds, key=lambda x: int(x['ScoringPlayID'])):
+            seen[sp['name']] = seen.get(sp['name'], 0) + 1
+            nth[str(sp['ScoringPlayID'])] = seen[sp['name']]
+        dropped = False
+        for sp in tds:
+            pid = str(sp['ScoringPlayID']); v = plays.get(pid)
+            if v and names.count(sp['name']) > 1 and clip_conflict(v.get('title', ''), sp['name'], sp.get('how'), nth[pid]):
+                plays.pop(pid); dropped = True
+        if dropped and not testing:
+            rec['plays_tries'] = min(rec.get('plays_tries', 0), 2)   # at least one more look
+            rec.pop('plays_last', None)
         if testing:
             todo = tds
         else:
@@ -258,7 +336,7 @@ class Finder:
         rec['plays_tries'] = rec.get('plays_tries', 0) + 1
         pool.update({v['id']: v['title'] for v in found})
         times.update({v['id']: v.get('at', '') for v in found})
-        res = clip_assign([(str(sp['ScoringPlayID']), sp['name'], sp.get('length')) for sp in todo], pool, names, used, times)
+        res = clip_assign([(str(sp['ScoringPlayID']), sp['name'], sp.get('length'), sp.get('how')) for sp in todo], pool, names, used, times, nth)
         for pid in res:
             stage[pid] = 'game search'
         searched = []
@@ -272,7 +350,7 @@ class Finder:
             searched.append(name)
             pool.update({v['id']: v['title'] for v in more})
             times.update({v['id']: v.get('at', '') for v in more})
-            res = clip_assign([(str(s2['ScoringPlayID']), s2['name'], s2.get('length')) for s2 in todo], pool, names, used, times)
+            res = clip_assign([(str(s2['ScoringPlayID']), s2['name'], s2.get('length'), s2.get('how')) for s2 in todo], pool, names, used, times, nth)
             for p2 in res:
                 stage.setdefault(p2, 'player search')
         for sp in todo:
