@@ -2829,6 +2829,35 @@
 "title": "New England Patriots vs. New York Jets Game Highlights | 2026 NFL Season Week 16"
 }
 },
+"2026_16_NYG_DET": {
+"last": "2026-12-29T06:43:40Z",
+"plays": {
+"36161103": {
+"id": "4mX-dqNX0GY",
+"player": 23200,
+"title": "Goff to Gibbs!! TD pass right over the middle \ud83c\udfc8"
+},
+"36161104": {
+"id": "4mX-dqNX0GY",
+"player": 23200,
+"title": "Goff to Gibbs!! TD pass right over the middle \ud83c\udfc8"
+},
+"36161105": {
+"id": "SpisAOtdm3c",
+"player": 23256,
+"title": "Isaiah Likely gets the TD and the Giants are right back in it \ud83d\udc40"
+}
+},
+"plays_last": "2026-12-29T06:43:40Z",
+"plays_tries": 1,
+"tries": 1,
+"video": {
+"at": "2026-12-29T04:39:00Z",
+"embeddable": true,
+"id": "rx1GOtYjOzI",
+"title": "New York Giants vs Detroit Lions Game Highlights | 2026 NFL Season Week 16"
+}
+},
 "2026_16_SF_KC": {
 "last": "2026-12-28T04:21:37Z",
 "plays": {

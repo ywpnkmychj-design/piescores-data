@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-28T14:19:05Z",
+"updated": "2026-12-29T06:43:41Z",
 "games": [
 {
 "game_id": "2026_01_ARI_LAC",
@@ -2350,6 +2350,16 @@
 "score_id": 361624,
 "file": "games/2026/2026_16_NE_NYJ.json.gz",
 "sha": "45380881bd3b"
+},
+{
+"game_id": "2026_16_NYG_DET",
+"season": "2026REG",
+"week": 16,
+"away": "NYG",
+"home": "DET",
+"score_id": 361611,
+"file": "games/2026/2026_16_NYG_DET.json.gz",
+"sha": "117697299f94"
 },
 {
 "game_id": "2026_16_SF_KC",
