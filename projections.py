@@ -55,12 +55,23 @@ STADIUM = {'ARI': (33.5276, -112.2626), 'ATL': (33.7554, -84.4008), 'BAL': (39.2
            'SEA': (47.5952, -122.3316), 'TB': (27.9759, -82.5033), 'TEN': (36.1665, -86.7713), 'WAS': (38.9077, -76.8645)}
 
 
+# home stadiums with a roof. The schedule only says "open" or "closed" for a retractable roof after the game,
+# so upcoming games there have no roof value; treat them as indoors (these roofs are closed in bad weather).
+DOME = {'DET', 'MIN', 'NO', 'LV', 'LA', 'LAC'}
+RETRACTABLE = {'ARI', 'ATL', 'DAL', 'HOU', 'IND'}
+
+
 def weather(g):
     """Forecast at kickoff from Open-Meteo (free, no key). Indoors: just say so."""
     roof = g.roof if isinstance(g.roof, str) else ''
+    neutral = getattr(g, 'location', '') == 'Neutral'
     if roof in ('dome', 'closed'):
         return {'indoor': True, 'text': 'Indoors'}
-    if getattr(g, 'location', '') == 'Neutral' or g.home_team not in STADIUM or g.ko is None:
+    if not roof and not neutral and g.home_team in DOME:
+        return {'indoor': True, 'text': 'Indoors'}
+    if roof != 'open' and not neutral and g.home_team in RETRACTABLE:
+        return {'indoor': True, 'text': 'Indoors (retractable roof)'}
+    if neutral or g.home_team not in STADIUM or g.ko is None:
         return None
     lat, lon = STADIUM[g.home_team]
     ko = g.ko.astimezone(datetime.timezone.utc)
