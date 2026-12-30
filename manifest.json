@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-29T22:46:35Z",
+"updated": "2026-12-30T14:08:09Z",
 "games": [
 {
 "game_id": "2026_01_ARI_LAC",
@@ -2349,7 +2349,7 @@
 "home": "NYJ",
 "score_id": 361624,
 "file": "games/2026/2026_16_NE_NYJ.json.gz",
-"sha": "45380881bd3b"
+"sha": "0ef3bb941c93"
 },
 {
 "game_id": "2026_16_NYG_DET",
