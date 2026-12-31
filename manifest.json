@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-30T14:08:09Z",
+"updated": "2026-12-31T14:06:43Z",
 "games": [
 {
 "game_id": "2026_01_ARI_LAC",
@@ -9,7 +9,7 @@
 "home": "LAC",
 "score_id": 360129,
 "file": "games/2026/2026_01_ARI_LAC.json.gz",
-"sha": "584803abc05e"
+"sha": "d6f49c2a40f6"
 },
 {
 "game_id": "2026_01_ATL_PIT",
@@ -19,7 +19,7 @@
 "home": "PIT",
 "score_id": 360128,
 "file": "games/2026/2026_01_ATL_PIT.json.gz",
-"sha": "661fb7264ae7"
+"sha": "1d282ac355e0"
 },
 {
 "game_id": "2026_01_BAL_IND",
@@ -29,7 +29,7 @@
 "home": "IND",
 "score_id": 360114,
 "file": "games/2026/2026_01_BAL_IND.json.gz",
-"sha": "6064c8c95381"
+"sha": "726226f67366"
 },
 {
 "game_id": "2026_01_BUF_HOU",
@@ -39,7 +39,7 @@
 "home": "HOU",
 "score_id": 360113,
 "file": "games/2026/2026_01_BUF_HOU.json.gz",
-"sha": "b9556ea4d968"
+"sha": "e6fbe9238feb"
 },
 {
 "game_id": "2026_01_CHI_CAR",
@@ -69,7 +69,7 @@
 "home": "NYG",
 "score_id": 360123,
 "file": "games/2026/2026_01_DAL_NYG.json.gz",
-"sha": "dccb60f5d693"
+"sha": "51e628932732"
 },
 {
 "game_id": "2026_01_DEN_KC",
@@ -79,7 +79,7 @@
 "home": "KC",
 "score_id": 360116,
 "file": "games/2026/2026_01_DEN_KC.json.gz",
-"sha": "4ee3d26f6e1e"
+"sha": "d98a7730d2eb"
 },
 {
 "game_id": "2026_01_GB_MIN",
@@ -89,7 +89,7 @@
 "home": "MIN",
 "score_id": 360120,
 "file": "games/2026/2026_01_GB_MIN.json.gz",
-"sha": "5cd6e8a41a33"
+"sha": "b798df77e2c7"
 },
 {
 "game_id": "2026_01_MIA_LV",
@@ -119,7 +119,7 @@
 "home": "DET",
 "score_id": 360111,
 "file": "games/2026/2026_01_NO_DET.json.gz",
-"sha": "6de6efcccb91"
+"sha": "220b7a8b87f1"
 },
 {
 "game_id": "2026_01_NYJ_TEN",
@@ -129,7 +129,7 @@
 "home": "TEN",
 "score_id": 360134,
 "file": "games/2026/2026_01_NYJ_TEN.json.gz",
-"sha": "47d7849c2f6b"
+"sha": "fc3c2e0b1414"
 },
 {
 "game_id": "2026_01_SF_LA",
@@ -149,7 +149,7 @@
 "home": "CIN",
 "score_id": 360107,
 "file": "games/2026/2026_01_TB_CIN.json.gz",
-"sha": "f9886dfcea90"
+"sha": "621d55d7f22d"
 },
 {
 "game_id": "2026_01_WAS_PHI",
@@ -169,7 +169,7 @@
 "home": "ATL",
 "score_id": 360202,
 "file": "games/2026/2026_02_CAR_ATL.json.gz",
-"sha": "fc363f4b8a9b"
+"sha": "b28f1f63ea37"
 },
 {
 "game_id": "2026_02_CIN_HOU",
@@ -179,7 +179,7 @@
 "home": "HOU",
 "score_id": 360213,
 "file": "games/2026/2026_02_CIN_HOU.json.gz",
-"sha": "44167f6a82b0"
+"sha": "4a46bd47cb03"
 },
 {
 "game_id": "2026_02_CLE_TB",
@@ -229,7 +229,7 @@
 "home": "DEN",
 "score_id": 360210,
 "file": "games/2026/2026_02_JAX_DEN.json.gz",
-"sha": "5cdbf99c2ebd"
+"sha": "9451ba90b307"
 },
 {
 "game_id": "2026_02_LV_LAC",
@@ -239,7 +239,7 @@
 "home": "LAC",
 "score_id": 360229,
 "file": "games/2026/2026_02_LV_LAC.json.gz",
-"sha": "aec907bbc5eb"
+"sha": "0e35d346f99e"
 },
 {
 "game_id": "2026_02_MIA_SF",
@@ -249,7 +249,7 @@
 "home": "SF",
 "score_id": 360231,
 "file": "games/2026/2026_02_MIA_SF.json.gz",
-"sha": "7da643336389"
+"sha": "963dd1a7830b"
 },
 {
 "game_id": "2026_02_MIN_CHI",
@@ -259,7 +259,7 @@
 "home": "CHI",
 "score_id": 360206,
 "file": "games/2026/2026_02_MIN_CHI.json.gz",
-"sha": "3fea84a26779"
+"sha": "1862e3a51588"
 },
 {
 "game_id": "2026_02_NO_BAL",
@@ -289,7 +289,7 @@
 "home": "TEN",
 "score_id": 360234,
 "file": "games/2026/2026_02_PHI_TEN.json.gz",
-"sha": "b88ab43d6bc3"
+"sha": "0cbfab1eaf2a"
 },
 {
 "game_id": "2026_02_PIT_NE",
@@ -329,7 +329,7 @@
 "home": "SF",
 "score_id": 360331,
 "file": "games/2026/2026_03_ARI_SF.json.gz",
-"sha": "ef4ad6c2769f"
+"sha": "d2fcdc3a16a6"
 },
 {
 "game_id": "2026_03_ATL_GB",
@@ -349,7 +349,7 @@
 "home": "DAL",
 "score_id": 360309,
 "file": "games/2026/2026_03_BAL_DAL.json.gz",
-"sha": "dc872c4ac6a7"
+"sha": "2641cfb8eaa5"
 },
 {
 "game_id": "2026_03_CAR_CLE",
@@ -359,7 +359,7 @@
 "home": "CLE",
 "score_id": 360308,
 "file": "games/2026/2026_03_CAR_CLE.json.gz",
-"sha": "f52d4dace638"
+"sha": "6fa0f44b16c1"
 },
 {
 "game_id": "2026_03_CIN_PIT",
@@ -369,7 +369,7 @@
 "home": "PIT",
 "score_id": 360328,
 "file": "games/2026/2026_03_CIN_PIT.json.gz",
-"sha": "19958cfbad7f"
+"sha": "698b95581017"
 },
 {
 "game_id": "2026_03_HOU_IND",
@@ -379,7 +379,7 @@
 "home": "IND",
 "score_id": 360314,
 "file": "games/2026/2026_03_HOU_IND.json.gz",
-"sha": "9f4d0045b661"
+"sha": "52a9fd16f187"
 },
 {
 "game_id": "2026_03_KC_MIA",
@@ -389,7 +389,7 @@
 "home": "MIA",
 "score_id": 360319,
 "file": "games/2026/2026_03_KC_MIA.json.gz",
-"sha": "86c8c0abc48a"
+"sha": "a308322078d6"
 },
 {
 "game_id": "2026_03_LAC_BUF",
@@ -419,7 +419,7 @@
 "home": "NO",
 "score_id": 360322,
 "file": "games/2026/2026_03_LV_NO.json.gz",
-"sha": "7012489ddf08"
+"sha": "380fdfd68655"
 },
 {
 "game_id": "2026_03_MIN_TB",
@@ -439,7 +439,7 @@
 "home": "JAX",
 "score_id": 360315,
 "file": "games/2026/2026_03_NE_JAX.json.gz",
-"sha": "bcae1b9d2106"
+"sha": "5ce505a2de5c"
 },
 {
 "game_id": "2026_03_NYJ_DET",
@@ -449,7 +449,7 @@
 "home": "DET",
 "score_id": 360311,
 "file": "games/2026/2026_03_NYJ_DET.json.gz",
-"sha": "5914bf2c2ec5"
+"sha": "2e7e0ed9f8d5"
 },
 {
 "game_id": "2026_03_PHI_CHI",
@@ -509,7 +509,7 @@
 "home": "HOU",
 "score_id": 360413,
 "file": "games/2026/2026_04_DAL_HOU.json.gz",
-"sha": "3e561cc74048"
+"sha": "eef2219f0838"
 },
 {
 "game_id": "2026_04_DEN_SF",
@@ -529,7 +529,7 @@
 "home": "CAR",
 "score_id": 360405,
 "file": "games/2026/2026_04_DET_CAR.json.gz",
-"sha": "59179c0da2e6"
+"sha": "d05f65869772"
 },
 {
 "game_id": "2026_04_GB_TB",
@@ -539,7 +539,7 @@
 "home": "TB",
 "score_id": 360433,
 "file": "games/2026/2026_04_GB_TB.json.gz",
-"sha": "e98898d3a814"
+"sha": "9abcf74d1223"
 },
 {
 "game_id": "2026_04_IND_WAS",
@@ -549,7 +549,7 @@
 "home": "WAS",
 "score_id": 360435,
 "file": "games/2026/2026_04_IND_WAS.json.gz",
-"sha": "2a41a8765502"
+"sha": "0e15b5208e38"
 },
 {
 "game_id": "2026_04_JAX_CIN",
@@ -559,7 +559,7 @@
 "home": "CIN",
 "score_id": 360407,
 "file": "games/2026/2026_04_JAX_CIN.json.gz",
-"sha": "5bfa506c5bcb"
+"sha": "62e53d074d60"
 },
 {
 "game_id": "2026_04_KC_LV",
@@ -579,7 +579,7 @@
 "home": "SEA",
 "score_id": 360430,
 "file": "games/2026/2026_04_LAC_SEA.json.gz",
-"sha": "51b34692ed55"
+"sha": "669e7c600192"
 },
 {
 "game_id": "2026_04_LA_PHI",
@@ -619,7 +619,7 @@
 "home": "CHI",
 "score_id": 360406,
 "file": "games/2026/2026_04_NYJ_CHI.json.gz",
-"sha": "23ea4890781d"
+"sha": "abe28a0a5e0e"
 },
 {
 "game_id": "2026_04_PIT_CLE",
@@ -669,7 +669,7 @@
 "home": "GB",
 "score_id": 360512,
 "file": "games/2026/2026_05_CHI_GB.json.gz",
-"sha": "0d5c4f212503"
+"sha": "02bd370c8587"
 },
 {
 "game_id": "2026_05_CIN_MIA",
@@ -689,7 +689,7 @@
 "home": "NYJ",
 "score_id": 360524,
 "file": "games/2026/2026_05_CLE_NYJ.json.gz",
-"sha": "b4fc7df3455c"
+"sha": "2fe30cafa1b4"
 },
 {
 "game_id": "2026_05_DEN_LAC",
@@ -699,7 +699,7 @@
 "home": "LAC",
 "score_id": 360529,
 "file": "games/2026/2026_05_DEN_LAC.json.gz",
-"sha": "ed3b8867d54a"
+"sha": "3deea1b422f6"
 },
 {
 "game_id": "2026_05_DET_ARI",
@@ -729,7 +729,7 @@
 "home": "PIT",
 "score_id": 360528,
 "file": "games/2026/2026_05_IND_PIT.json.gz",
-"sha": "bdc6a1ea824e"
+"sha": "00b4fd76c4ab"
 },
 {
 "game_id": "2026_05_LV_NE",
@@ -759,7 +759,7 @@
 "home": "WAS",
 "score_id": 360535,
 "file": "games/2026/2026_05_NYG_WAS.json.gz",
-"sha": "5401f109e295"
+"sha": "18e3a5753d02"
 },
 {
 "game_id": "2026_05_PHI_JAX",
@@ -819,7 +819,7 @@
 "home": "LV",
 "score_id": 360625,
 "file": "games/2026/2026_06_BUF_LV.json.gz",
-"sha": "a27867dbc7e3"
+"sha": "723e5f454f69"
 },
 {
 "game_id": "2026_06_CAR_PHI",
@@ -829,7 +829,7 @@
 "home": "PHI",
 "score_id": 360626,
 "file": "games/2026/2026_06_CAR_PHI.json.gz",
-"sha": "954db3448dc9"
+"sha": "6c6335faa074"
 },
 {
 "game_id": "2026_06_CHI_ATL",
@@ -839,7 +839,7 @@
 "home": "ATL",
 "score_id": 360602,
 "file": "games/2026/2026_06_CHI_ATL.json.gz",
-"sha": "6785af2551a8"
+"sha": "92f61d290b6d"
 },
 {
 "game_id": "2026_06_DAL_GB",
@@ -869,7 +869,7 @@
 "home": "KC",
 "score_id": 360616,
 "file": "games/2026/2026_06_LAC_KC.json.gz",
-"sha": "59d269eed241"
+"sha": "3cf0b2648ecc"
 },
 {
 "game_id": "2026_06_NO_NYG",
@@ -879,7 +879,7 @@
 "home": "NYG",
 "score_id": 360623,
 "file": "games/2026/2026_06_NO_NYG.json.gz",
-"sha": "ec4fc9d5e7ae"
+"sha": "4416a7e61de0"
 },
 {
 "game_id": "2026_06_NYJ_NE",
@@ -889,7 +889,7 @@
 "home": "NE",
 "score_id": 360621,
 "file": "games/2026/2026_06_NYJ_NE.json.gz",
-"sha": "a79d5475ff0b"
+"sha": "10ce3d2e3b8c"
 },
 {
 "game_id": "2026_06_PIT_TB",
@@ -899,7 +899,7 @@
 "home": "TB",
 "score_id": 360633,
 "file": "games/2026/2026_06_PIT_TB.json.gz",
-"sha": "068e3dc0a6d1"
+"sha": "c09aefdc36e9"
 },
 {
 "game_id": "2026_06_SEA_DEN",
@@ -919,7 +919,7 @@
 "home": "IND",
 "score_id": 360614,
 "file": "games/2026/2026_06_TEN_IND.json.gz",
-"sha": "522367b8be1a"
+"sha": "20434787f172"
 },
 {
 "game_id": "2026_06_WAS_SF",
@@ -949,7 +949,7 @@
 "home": "TEN",
 "score_id": 360734,
 "file": "games/2026/2026_07_CLE_TEN.json.gz",
-"sha": "93b18ef108b2"
+"sha": "6cf7661e48d6"
 },
 {
 "game_id": "2026_07_DAL_PHI",
@@ -979,7 +979,7 @@
 "home": "DET",
 "score_id": 360711,
 "file": "games/2026/2026_07_GB_DET.json.gz",
-"sha": "46537dc8db59"
+"sha": "e79a9b873b92"
 },
 {
 "game_id": "2026_07_IND_MIN",
@@ -989,7 +989,7 @@
 "home": "MIN",
 "score_id": 360720,
 "file": "games/2026/2026_07_IND_MIN.json.gz",
-"sha": "92a1e2b6646e"
+"sha": "c68e40ba07c9"
 },
 {
 "game_id": "2026_07_KC_SEA",
@@ -1019,7 +1019,7 @@
 "home": "NYJ",
 "score_id": 360724,
 "file": "games/2026/2026_07_MIA_NYJ.json.gz",
-"sha": "832a429f97f2"
+"sha": "01bed6879810"
 },
 {
 "game_id": "2026_07_NE_CHI",
@@ -1039,7 +1039,7 @@
 "home": "HOU",
 "score_id": 360713,
 "file": "games/2026/2026_07_NYG_HOU.json.gz",
-"sha": "fed1fc4b0bb4"
+"sha": "918f4627d4f4"
 },
 {
 "game_id": "2026_07_PIT_NO",
@@ -1059,7 +1059,7 @@
 "home": "ATL",
 "score_id": 360702,
 "file": "games/2026/2026_07_SF_ATL.json.gz",
-"sha": "f47698957964"
+"sha": "7628be9d2319"
 },
 {
 "game_id": "2026_07_TB_CAR",
@@ -1079,7 +1079,7 @@
 "home": "DAL",
 "score_id": 360809,
 "file": "games/2026/2026_08_ARI_DAL.json.gz",
-"sha": "31b354f4824a"
+"sha": "5cc648c198ef"
 },
 {
 "game_id": "2026_08_ATL_TB",
@@ -1129,7 +1129,7 @@
 "home": "PIT",
 "score_id": 360828,
 "file": "games/2026/2026_08_CLE_PIT.json.gz",
-"sha": "91edca7a0d80"
+"sha": "ff16e86f5a21"
 },
 {
 "game_id": "2026_08_IND_JAX",
@@ -1139,7 +1139,7 @@
 "home": "JAX",
 "score_id": 360815,
 "file": "games/2026/2026_08_IND_JAX.json.gz",
-"sha": "b03bb8934c5f"
+"sha": "6bc5099cad65"
 },
 {
 "game_id": "2026_08_KC_DEN",
@@ -1159,7 +1159,7 @@
 "home": "LAR",
 "score_id": 360832,
 "file": "games/2026/2026_08_LAC_LA.json.gz",
-"sha": "3a9c7754bb16"
+"sha": "a764c7fe1634"
 },
 {
 "game_id": "2026_08_LV_NYJ",
@@ -1169,7 +1169,7 @@
 "home": "NYJ",
 "score_id": 360824,
 "file": "games/2026/2026_08_LV_NYJ.json.gz",
-"sha": "780367af2636"
+"sha": "4b63106921ba"
 },
 {
 "game_id": "2026_08_MIN_DET",
@@ -1179,7 +1179,7 @@
 "home": "DET",
 "score_id": 360811,
 "file": "games/2026/2026_08_MIN_DET.json.gz",
-"sha": "ef347e23a48d"
+"sha": "ade34813c1e0"
 },
 {
 "game_id": "2026_08_NE_MIA",
@@ -1189,7 +1189,7 @@
 "home": "MIA",
 "score_id": 360819,
 "file": "games/2026/2026_08_NE_MIA.json.gz",
-"sha": "2238ab224619"
+"sha": "35492fcf5365"
 },
 {
 "game_id": "2026_08_PHI_WAS",
@@ -1199,7 +1199,7 @@
 "home": "WAS",
 "score_id": 360835,
 "file": "games/2026/2026_08_PHI_WAS.json.gz",
-"sha": "0dc86b8266dc"
+"sha": "90e4f38ee4fb"
 },
 {
 "game_id": "2026_08_TEN_CIN",
@@ -1219,7 +1219,7 @@
 "home": "SEA",
 "score_id": 360930,
 "file": "games/2026/2026_09_ARI_SEA.json.gz",
-"sha": "ece655140401"
+"sha": "5c0977c4c49a"
 },
 {
 "game_id": "2026_09_BUF_MIN",
@@ -1259,7 +1259,7 @@
 "home": "IND",
 "score_id": 360914,
 "file": "games/2026/2026_09_DAL_IND.json.gz",
-"sha": "b14219c983f8"
+"sha": "a2b6936d9468"
 },
 {
 "game_id": "2026_09_DEN_CAR",
@@ -1269,7 +1269,7 @@
 "home": "CAR",
 "score_id": 360905,
 "file": "games/2026/2026_09_DEN_CAR.json.gz",
-"sha": "06638228d38a"
+"sha": "70dd59ce4d93"
 },
 {
 "game_id": "2026_09_DET_MIA",
@@ -1279,7 +1279,7 @@
 "home": "MIA",
 "score_id": 360919,
 "file": "games/2026/2026_09_DET_MIA.json.gz",
-"sha": "c88525494625"
+"sha": "2d235d35b347"
 },
 {
 "game_id": "2026_09_GB_NE",
@@ -1299,7 +1299,7 @@
 "home": "LAC",
 "score_id": 360929,
 "file": "games/2026/2026_09_HOU_LAC.json.gz",
-"sha": "5dbe70e45635"
+"sha": "1aa0aadef6be"
 },
 {
 "game_id": "2026_09_JAX_BAL",
@@ -1329,7 +1329,7 @@
 "home": "SF",
 "score_id": 360931,
 "file": "games/2026/2026_09_LV_SF.json.gz",
-"sha": "1bf8545ef3b5"
+"sha": "02c93dfc5d83"
 },
 {
 "game_id": "2026_09_NYG_PHI",
@@ -1339,7 +1339,7 @@
 "home": "PHI",
 "score_id": 360926,
 "file": "games/2026/2026_09_NYG_PHI.json.gz",
-"sha": "8fedba9cd561"
+"sha": "9bb5a92a35b7"
 },
 {
 "game_id": "2026_09_NYJ_KC",
@@ -1409,7 +1409,7 @@
 "home": "ATL",
 "score_id": 361002,
 "file": "games/2026/2026_10_KC_ATL.json.gz",
-"sha": "ba9190d9c926"
+"sha": "5a2badfa5d4d"
 },
 {
 "game_id": "2026_10_LAC_BAL",
@@ -1449,7 +1449,7 @@
 "home": "GB",
 "score_id": 361012,
 "file": "games/2026/2026_10_MIN_GB.json.gz",
-"sha": "efeca9c80e39"
+"sha": "9cdd06ce41b5"
 },
 {
 "game_id": "2026_10_NE_DET",
@@ -1509,7 +1509,7 @@
 "home": "KC",
 "score_id": 361116,
 "file": "games/2026/2026_11_ARI_KC.json.gz",
-"sha": "9c070805920e"
+"sha": "5d2595213d65"
 },
 {
 "game_id": "2026_11_BAL_CAR",
@@ -1549,7 +1549,7 @@
 "home": "NYG",
 "score_id": 361123,
 "file": "games/2026/2026_11_JAX_NYG.json.gz",
-"sha": "0a3d4831443c"
+"sha": "f341fb67625f"
 },
 {
 "game_id": "2026_11_LV_DEN",
@@ -1589,7 +1589,7 @@
 "home": "CHI",
 "score_id": 361106,
 "file": "games/2026/2026_11_NO_CHI.json.gz",
-"sha": "36ca4af8c131"
+"sha": "60d9d935e28a"
 },
 {
 "game_id": "2026_11_NYJ_LAC",
@@ -1599,7 +1599,7 @@
 "home": "LAC",
 "score_id": 361129,
 "file": "games/2026/2026_11_NYJ_LAC.json.gz",
-"sha": "4874cbf6cf67"
+"sha": "c4aad008079a"
 },
 {
 "game_id": "2026_11_PIT_PHI",
@@ -1609,7 +1609,7 @@
 "home": "PHI",
 "score_id": 361126,
 "file": "games/2026/2026_11_PIT_PHI.json.gz",
-"sha": "6032217e56c7"
+"sha": "4772f80bc5f4"
 },
 {
 "game_id": "2026_11_TB_DET",
@@ -1619,7 +1619,7 @@
 "home": "DET",
 "score_id": 361111,
 "file": "games/2026/2026_11_TB_DET.json.gz",
-"sha": "e65063bb3a76"
+"sha": "8e1a741724e9"
 },
 {
 "game_id": "2026_11_TEN_DAL",
@@ -1809,7 +1809,7 @@
 "home": "MIN",
 "score_id": 361320,
 "file": "games/2026/2026_13_CAR_MIN.json.gz",
-"sha": "18fee4d9ed8a"
+"sha": "6ad10b3666e9"
 },
 {
 "game_id": "2026_13_CIN_CLE",
@@ -1859,7 +1859,7 @@
 "home": "PIT",
 "score_id": 361328,
 "file": "games/2026/2026_13_HOU_PIT.json.gz",
-"sha": "942add728e7d"
+"sha": "7e3e06812e2e"
 },
 {
 "game_id": "2026_13_JAX_CHI",
@@ -1909,7 +1909,7 @@
 "home": "ARI",
 "score_id": 361301,
 "file": "games/2026/2026_13_PHI_ARI.json.gz",
-"sha": "9d337a4116c4"
+"sha": "ec5ca710e84b"
 },
 {
 "game_id": "2026_13_SF_NYG",
@@ -1929,7 +1929,7 @@
 "home": "TEN",
 "score_id": 361334,
 "file": "games/2026/2026_13_WAS_TEN.json.gz",
-"sha": "7b42f8f70866"
+"sha": "0b5ece13ef17"
 },
 {
 "game_id": "2026_14_ATL_CLE",
@@ -1969,7 +1969,7 @@
 "home": "NYJ",
 "score_id": 361424,
 "file": "games/2026/2026_14_DEN_NYJ.json.gz",
-"sha": "063a536e5a98"
+"sha": "c6366a3c6c8d"
 },
 {
 "game_id": "2026_14_HOU_WAS",
@@ -1979,7 +1979,7 @@
 "home": "WAS",
 "score_id": 361435,
 "file": "games/2026/2026_14_HOU_WAS.json.gz",
-"sha": "553c031cc8cf"
+"sha": "c56eacb0b377"
 },
 {
 "game_id": "2026_14_IND_PHI",
@@ -2009,7 +2009,7 @@
 "home": "LV",
 "score_id": 361425,
 "file": "games/2026/2026_14_LAC_LV.json.gz",
-"sha": "f0b51657e384"
+"sha": "5a0be9ea9d59"
 },
 {
 "game_id": "2026_14_LA_SF",
@@ -2039,7 +2039,7 @@
 "home": "CAR",
 "score_id": 361405,
 "file": "games/2026/2026_14_NO_CAR.json.gz",
-"sha": "1262b521f3bd"
+"sha": "8d2a370cfcd4"
 },
 {
 "game_id": "2026_14_NYG_SEA",
@@ -2079,7 +2079,7 @@
 "home": "DET",
 "score_id": 361411,
 "file": "games/2026/2026_14_TEN_DET.json.gz",
-"sha": "86fa06e37b8e"
+"sha": "d5df597196f1"
 },
 {
 "game_id": "2026_15_ATL_WAS",
@@ -2109,7 +2109,7 @@
 "home": "BUF",
 "score_id": 361504,
 "file": "games/2026/2026_15_CHI_BUF.json.gz",
-"sha": "9858bfa37564"
+"sha": "7c2aab18f0aa"
 },
 {
 "game_id": "2026_15_CIN_CAR",
@@ -2199,7 +2199,7 @@
 "home": "KC",
 "score_id": 361516,
 "file": "games/2026/2026_15_NE_KC.json.gz",
-"sha": "0df951e2ae8f"
+"sha": "35eaad518506"
 },
 {
 "game_id": "2026_15_NO_TB",
@@ -2229,7 +2229,7 @@
 "home": "PHI",
 "score_id": 361526,
 "file": "games/2026/2026_15_SEA_PHI.json.gz",
-"sha": "35fd5e98210b"
+"sha": "122fe47e3a34"
 },
 {
 "game_id": "2026_15_SF_LAC",
@@ -2249,7 +2249,7 @@
 "home": "NO",
 "score_id": 361622,
 "file": "games/2026/2026_16_ARI_NO.json.gz",
-"sha": "92163f7f6b71"
+"sha": "e89d85d8399c"
 },
 {
 "game_id": "2026_16_BUF_DEN",
@@ -2279,7 +2279,7 @@
 "home": "IND",
 "score_id": 361614,
 "file": "games/2026/2026_16_CIN_IND.json.gz",
-"sha": "0c8c10af04ac"
+"sha": "c21ba96214b8"
 },
 {
 "game_id": "2026_16_CLE_BAL",
@@ -2289,7 +2289,7 @@
 "home": "BAL",
 "score_id": 361603,
 "file": "games/2026/2026_16_CLE_BAL.json.gz",
-"sha": "73a453e8e204"
+"sha": "61fceb6d4733"
 },
 {
 "game_id": "2026_16_GB_CHI",
@@ -2309,7 +2309,7 @@
 "home": "PHI",
 "score_id": 361626,
 "file": "games/2026/2026_16_HOU_PHI.json.gz",
-"sha": "af1723a4b503"
+"sha": "96e44922f0dd"
 },
 {
 "game_id": "2026_16_JAX_DAL",
@@ -2339,7 +2339,7 @@
 "home": "SEA",
 "score_id": 361630,
 "file": "games/2026/2026_16_LA_SEA.json.gz",
-"sha": "06f312009193"
+"sha": "1c6474312e45"
 },
 {
 "game_id": "2026_16_NE_NYJ",
@@ -2389,7 +2389,7 @@
 "home": "LV",
 "score_id": 361625,
 "file": "games/2026/2026_16_TEN_LV.json.gz",
-"sha": "98b140f7766b"
+"sha": "9013035a5631"
 },
 {
 "game_id": "2026_16_WAS_MIN",
@@ -2399,7 +2399,7 @@
 "home": "MIN",
 "score_id": 361620,
 "file": "games/2026/2026_16_WAS_MIN.json.gz",
-"sha": "dec6e99a7084"
+"sha": "78e719b7e007"
 }
 ]
 }
