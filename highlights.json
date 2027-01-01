@@ -2947,8 +2947,16 @@
 "player": 22564,
 "title": "Burrow hits Chase in the back of the endzone!! Bengals are the first on the board!"
 },
-"36170702": false,
-"36170705": false,
+"36170702": {
+"id": "AF42JIf9tKQ",
+"player": 17959,
+"title": "Defense left the door wide open &amp; Henry walked right in \ud83c\udfc8"
+},
+"36170705": {
+"id": "AF42JIf9tKQ",
+"player": 17959,
+"title": "Defense left the door wide open &amp; Henry walked right in \ud83c\udfc8"
+},
 "36170706": false,
 "36170708": {
 "id": "_V3leZpO6DE",
@@ -2962,8 +2970,8 @@
 },
 "36170714": false
 },
-"plays_last": "2027-01-01T07:22:44Z",
-"plays_tries": 1,
+"plays_last": "2027-01-01T18:57:29Z",
+"plays_tries": 2,
 "tries": 1,
 "video": {
 "at": "2027-01-01T05:10:16Z",
@@ -2974,7 +2982,7 @@
 },
 "_usage": {
 "day": "2027-01-01",
-"espn": 0,
-"units": 0
+"espn": 100,
+"units": 400
 }
 }

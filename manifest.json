@@ -1,5 +1,5 @@
 {
-"updated": "2027-01-01T14:02:02Z",
+"updated": "2027-01-01T18:57:30Z",
 "games": [
 {
 "game_id": "2026_01_ARI_LAC",
@@ -339,7 +339,7 @@
 "home": "GB",
 "score_id": 360312,
 "file": "games/2026/2026_03_ATL_GB.json.gz",
-"sha": "f73a8463ebc8"
+"sha": "ee3abf7c58f0"
 },
 {
 "game_id": "2026_03_BAL_DAL",
@@ -409,7 +409,7 @@
 "home": "DEN",
 "score_id": 360310,
 "file": "games/2026/2026_03_LA_DEN.json.gz",
-"sha": "625797516415"
+"sha": "28ba3ca0a051"
 },
 {
 "game_id": "2026_03_LV_NO",
@@ -429,7 +429,7 @@
 "home": "TB",
 "score_id": 360333,
 "file": "games/2026/2026_03_MIN_TB.json.gz",
-"sha": "2e595deee327"
+"sha": "0618633119e0"
 },
 {
 "game_id": "2026_03_NE_JAX",
@@ -2409,7 +2409,7 @@
 "home": "CIN",
 "score_id": 361707,
 "file": "games/2026/2026_17_BAL_CIN.json.gz",
-"sha": "80e66035df95"
+"sha": "1279a5f839f9"
 }
 ]
 }
