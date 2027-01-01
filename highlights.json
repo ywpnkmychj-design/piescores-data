@@ -2939,9 +2939,42 @@
 "title": "Washington Commanders vs Minnesota Vikings Game Highlights | 2026 NFL Season Week 16"
 }
 },
+"2026_17_BAL_CIN": {
+"last": "2027-01-01T07:22:44Z",
+"plays": {
+"36170701": {
+"id": "Jy5Fpr8sht8",
+"player": 22564,
+"title": "Burrow hits Chase in the back of the endzone!! Bengals are the first on the board!"
+},
+"36170702": false,
+"36170705": false,
+"36170706": false,
+"36170708": {
+"id": "_V3leZpO6DE",
+"player": 26422,
+"title": "Gage Larvadain turned a screen into a scene \ud83d\udca5 Puts another 6 on the board"
+},
+"36170713": {
+"id": "biXeU_PaPME",
+"player": 22564,
+"title": "Ja&#39;Marr Chase ringing in the new year with a hat trick \ud83e\udd73"
+},
+"36170714": false
+},
+"plays_last": "2027-01-01T07:22:44Z",
+"plays_tries": 1,
+"tries": 1,
+"video": {
+"at": "2027-01-01T05:10:16Z",
+"embeddable": true,
+"id": "gHRX_kkJCtE",
+"title": "Baltimore Ravens vs Cincinnati Bengals Game Highlights | 2026 NFL Season Week 17"
+}
+},
 "_usage": {
 "day": "2026-12-31",
-"espn": 0,
-"units": 0
+"espn": 100,
+"units": 501
 }
 }

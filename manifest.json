@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-31T14:06:43Z",
+"updated": "2027-01-01T07:22:46Z",
 "games": [
 {
 "game_id": "2026_01_ARI_LAC",
@@ -2400,6 +2400,16 @@
 "score_id": 361620,
 "file": "games/2026/2026_16_WAS_MIN.json.gz",
 "sha": "78e719b7e007"
+},
+{
+"game_id": "2026_17_BAL_CIN",
+"season": "2026REG",
+"week": 17,
+"away": "BAL",
+"home": "CIN",
+"score_id": 361707,
+"file": "games/2026/2026_17_BAL_CIN.json.gz",
+"sha": "fab478a44ce3"
 }
 ]
 }
